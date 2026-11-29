@@ -1,0 +1,99 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+skinparam classAttributeIconSize 0
+class HotelRoom <<hotel.room>> {
+  + room_number : Char [Unique]
+  + room_type : Selection
+  + capacity : Integer [> 0]
+  + price_per_night : Monetary [>= 0]
+  + status : Selection
+  + housekeeping_state : Selection
+  + reservation_count : Integer
+  --
+  + _validate_room_vals()
+  + _check_room_integrity()
+  + _prevent_delete_with_reservations()
+  + action_mark_clean() / dirty()
+}
+class HotelGuest <<hotel.guest>> {
+  + name : Char [Requis]
+  + email : Char [Regex]
+  + phone : Char
+  + identity_number : Char [Indexé]
+  + reservation_count : Integer
+  + total_spent : Monetary
+  --
+  + _compute_guest_metrics()
+  + _check_guest_fields()
+  + action_view_reservations()
+}
+class ResCompany <<res.company>> {
+  + name : Char
+  + currency_id : TND
+}
+HotelRoom "*" --> "1" ResCompany : company_id
+HotelGuest "*" --> "1" ResCompany : company_id
+@enduml

@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RoomsPage</class>
+ <widget class="QWidget" name="RoomsPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>660</height>
+   </rect>
+  </property>
+  <layout class="QHBoxLayout" name="roomsMainLayout">
+   <property name="spacing">
+    <number>18</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>20</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>24</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="roomsListPanel">
+     <property name="card" stdset="0">
+      <string>panel</string>
+     </property>
+     <layout class="QVBoxLayout" name="roomsListLayout">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="roomsToolbarLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QLineEdit" name="txtRoomSearch">
+          <property name="placeholderText">
+           <string>Search room number, type, or status...</string>
+          </property>
+          <property name="clearButtonEnabled">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="cmbRoomTypeFilter">
+          <property name="minimumWidth">
+           <number>130</number>
+          </property>
+          <item>
+           <property name="text">
+            <string>All Types</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Single</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Double</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Suite</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnNewRoom">
+          <property name="text">
+           <string>New Room</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnDeleteRoom">
+          <property name="text">
+           <string>Delete</string>
+          </property>
+          <property name="variant" stdset="0">
+           <string>danger</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnRefreshRooms">
+          <property name="text">
+           <string>Refresh</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="tblRooms">
+        <property name="editTriggers">
+         <set>QAbstractItemView::NoEditTriggers</set>
+        </property>
+        <property name="alternatingRowColors">
+         <bool>true</bool>
+        </property>
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SingleSelection</enum>
+        </property>
+        <property name="selectionBehavior">
+         <enum>QAbstractItemView::SelectRows</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblEmptyRooms">
+        <property name="text">
+         <string>No rooms found. Use the form on the right to create a room.</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="role" stdset="0">
+         <string>emptyState</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="roomFormPanel">
+     <property name="minimumWidth">
+      <number>320</number>
+     </property>
+     <property name="maximumWidth">
+      <number>360</number>
+     </property>
+     <property name="card" stdset="0">
+      <string>panel</string>
+     </property>
+     <layout class="QVBoxLayout" name="roomFormOuterLayout">
+      <property name="spacing">
+       <number>14</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lblRoomFormTitle">
+        <property name="text">
+         <string>Add Room</string>
+        </property>
+        <property name="role" stdset="0">
+         <string>sectionTitle</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QFormLayout" name="roomFormLayout">
+        <property name="verticalSpacing">
+         <number>12</number>
+        </property>
+        <item row="0" column="0">
+         <widget class="QLabel" name="lblRoomNumber">
+          <property name="text">
+           <string>Room Number *</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="txtRoomNumber">
+          <property name="placeholderText">
+           <string>e.g. 101</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="lblRoomType">
+          <property name="text">
+           <string>Room Type *</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QComboBox" name="cmbRoomType">
+          <item>
+           <property name="text">
+            <string>Single</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Double</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Suite</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="lblRoomCapacity">
+          <property name="text">
+           <string>Capacity *</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QSpinBox" name="spnRoomCapacity">
+          <property name="minimum">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <number>20</number>
+          </property>
+          <property name="value">
+           <number>1</number>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="lblRoomPrice">
+          <property name="text">
+           <string>Price / Night (TND) *</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QDoubleSpinBox" name="spnRoomPrice">
+          <property name="suffix">
+           <string> TND</string>
+          </property>
+          <property name="decimals">
+           <number>2</number>
+          </property>
+          <property name="minimum">
+           <double>0.00</double>
+          </property>
+          <property name="maximum">
+           <double>99999.99</double>
+          </property>
+          <property name="value">
+           <double>140.00</double>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="lblRoomStatus">
+          <property name="text">
+           <string>Status *</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QComboBox" name="cmbRoomStatus">
+          <item>
+           <property name="text">
+            <string>Available</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Occupied</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Maintenance</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblRoomError">
+        <property name="text">
+         <string/>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="role" stdset="0">
+         <string>errorBanner</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="roomFormActionsLayout">
+        <item>
+         <widget class="QPushButton" name="btnSaveRoom">
+          <property name="text">
+           <string>Save Room</string>
+          </property>
+          <property name="variant" stdset="0">
+           <string>primary</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnClearRoomForm">
+          <property name="text">
+           <string>Clear</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="roomFormSpacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

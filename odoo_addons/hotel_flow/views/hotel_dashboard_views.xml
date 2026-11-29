@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hotel_dashboard_view_form" model="ir.ui.view">
+        <field name="name">hotel.dashboard.form</field>
+        <field name="model">hotel.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Conglmen Hotel Dashboard" class="o_conglmen_dashboard" create="false" edit="false" delete="false">
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <sheet>
+                    <div class="o_conglmen_hero">
+                        <div>
+                            <div class="o_conglmen_hero_title">
+                                <field name="name" readonly="1" nolabel="1"/>
+                            </div>
+                            <div class="o_conglmen_hero_sub">
+                                Front-Desk, Housekeeping &amp; Maintenance Operations • Currency: TND
+                            </div>
+                        </div>
+                        <div class="o_conglmen_hero_meta">
+                            <span class="o_conglmen_date_pill">
+                                <i class="fa fa-calendar" title="Today"/>
+                                <field name="today_date" readonly="1" nolabel="1"/>
+                            </span>
+                            <button name="action_open_tape_chart"
+                                    string="Room Tape Chart"
+                                    type="object"
+                                    class="btn btn-primary"/>
+                            <button name="action_new_reservation"
+                                    string="+ New Reservation"
+                                    type="object"
+                                    class="btn btn-secondary"/>
+                            <button name="action_refresh_dashboard"
+                                    string="Refresh"
+                                    type="object"
+                                    class="btn btn-secondary"/>
+                        </div>
+                    </div>
+
+                    <div class="o_conglmen_kpi_grid">
+                        <button name="action_open_all_rooms" type="object" class="o_conglmen_kpi_card kpi_navy">
+                            <span class="o_conglmen_kpi_label">Total Rooms</span>
+                            <span class="o_conglmen_kpi_value">
+                                <field name="total_rooms" readonly="1" nolabel="1"/>
+                            </span>
+                            <span class="o_conglmen_kpi_hint">Active hotel inventory</span>
+                        </button>
+
+                        <button name="action_open_available_rooms" type="object" class="o_conglmen_kpi_card kpi_emerald">
+                            <span class="o_conglmen_kpi_label">Available Rooms</span>
+                            <span class="o_conglmen_kpi_value">
+                                <field name="available_rooms" readonly="1" nolabel="1"/>
+                            </span>
+                            <span class="o_conglmen_kpi_hint">Ready for check-in</span>
+                        </button>
+
+                        <button name="action_open_occupied_rooms" type="object" class="o_conglmen_kpi_card kpi_blue">
+                            <span class="o_conglmen_kpi_label">Occupied Rooms</span>
+                            <span class="o_conglmen_kpi_value">
+                                <field name="occupied_rooms" readonly="1" nolabel="1"/>
+                            </span>
+                            <span class="o_conglmen_kpi_hint">Currently in-house</span>
+                        </button>
+
+                        <button name="action_open_all_reservations" type="object" class="o_conglmen_kpi_card kpi_navy">
+                            <span class="o_conglmen_kpi_label">Total Reservations</span>
+                            <span class="o_conglmen_kpi_value">
+                                <field name="total_reservations" readonly="1" nolabel="1"/>
+                            </span>
+                            <span class="o_conglmen_kpi_hint">All recorded bookings</span>
+                        </button>
+
+                        <button name="action_open_today_check_ins" type="object" class="o_conglmen_kpi_card kpi_amber">
+                            <span class="o_conglmen_kpi_label">Today's Check-Ins</span>
+                            <span class="o_conglmen_kpi_value">
+                                <field name="today_check_ins" readonly="1" nolabel="1"/>
+                            </span>
+                            <span class="o_conglmen_kpi_hint">Arrivals scheduled today</span>
+                        </button>
+
+                        <button name="action_open_today_check_outs" type="object" class="o_conglmen_kpi_card kpi_emerald">
+                            <span class="o_conglmen_kpi_label">Today's Check-Outs</span>
+                            <span class="o_conglmen_kpi_value">
+                                <field name="today_check_outs" readonly="1" nolabel="1"/>
+                            </span>
+                            <span class="o_conglmen_kpi_hint">Departures scheduled today</span>
+                        </button>
+                    </div>
+
+                    <div class="o_conglmen_ops_row">
+                        <button name="action_open_housekeeping" type="object" class="o_conglmen_kpi_card kpi_amber">
+                            <span class="o_conglmen_kpi_label">Housekeeping Queue (To Clean)</span>
+                            <span class="o_conglmen_kpi_value">
+                                <field name="dirty_rooms" readonly="1" nolabel="1"/>
+                            </span>
+                            <span class="o_conglmen_kpi_hint">Rooms awaiting cleaning or inspection</span>
+                        </button>
+
+                        <button name="action_open_maintenance" type="object" class="o_conglmen_kpi_card kpi_navy">
+                            <span class="o_conglmen_kpi_label">Open Maintenance Tickets</span>
+                            <span class="o_conglmen_kpi_value">
+                                <field name="open_maintenance" readonly="1" nolabel="1"/>
+                            </span>
+                            <span class="o_conglmen_kpi_hint">Active engineering / repair requests</span>
+                        </button>
+                    </div>
+
+                    <div class="o_conglmen_panel">
+                        <notebook>
+                            <page string="Today's Arrivals &amp; Departures">
+                                <field name="today_reservation_ids" nolabel="1" readonly="1">
+                                    <list create="false" delete="false">
+                                        <field name="currency_id" column_invisible="True"/>
+                                        <field name="name" string="Booking Ref"/>
+                                        <field name="guest_id"/>
+                                        <field name="room_id"/>
+                                        <field name="check_in_date"/>
+                                        <field name="check_out_date"/>
+                                        <field name="total_nights" string="Nights"/>
+                                        <field name="total_price" widget="monetary"/>
+                                        <field name="status" widget="badge"
+                                               decoration-warning="status == 'pending'"
+                                               decoration-info="status == 'confirmed'"
+                                               decoration-success="status == 'checked_in'"
+                                               decoration-muted="status == 'completed'"
+                                               decoration-danger="status == 'cancelled'"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Live Room Rack">
+                                <field name="room_overview_ids" nolabel="1" readonly="1">
+                                    <list create="false" delete="false">
+                                        <field name="currency_id" column_invisible="True"/>
+                                        <field name="room_number"/>
+                                        <field name="room_type"/>
+                                        <field name="capacity"/>
+                                        <field name="price_per_night" widget="monetary"/>
+                                        <field name="status" widget="badge"
+                                               decoration-success="status == 'available'"
+                                               decoration-info="status == 'occupied'"
+                                               decoration-warning="status == 'maintenance'"/>
+                                        <field name="housekeeping_state" widget="badge"
+                                               decoration-success="housekeeping_state in ('clean', 'inspected')"
+                                               decoration-warning="housekeeping_state == 'dirty'"
+                                               decoration-info="housekeeping_state == 'cleaning'"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Housekeeping Queue">
+                                <field name="open_housekeeping_ids" nolabel="1" readonly="1">
+                                    <list create="false" delete="false">
+                                        <field name="name"/>
+                                        <field name="room_id"/>
+                                        <field name="task_type"/>
+                                        <field name="scheduled_date"/>
+                                        <field name="assigned_to_id"/>
+                                        <field name="status" widget="badge"
+                                               decoration-warning="status == 'pending'"
+                                               decoration-info="status == 'in_progress'"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Maintenance Issues">
+                                <field name="open_maintenance_ids" nolabel="1" readonly="1">
+                                    <list create="false" delete="false">
+                                        <field name="currency_id" column_invisible="True"/>
+                                        <field name="name"/>
+                                        <field name="title"/>
+                                        <field name="room_id"/>
+                                        <field name="category"/>
+                                        <field name="block_room"/>
+                                        <field name="estimated_cost" widget="monetary"/>
+                                        <field name="status" widget="badge"
+                                               decoration-warning="status == 'reported'"
+                                               decoration-info="status == 'in_progress'"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_dashboard" model="ir.actions.server">
+        <field name="name">Dashboard</field>
+        <field name="model_id" ref="model_hotel_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_dashboard()</field>
+    </record>
+</odoo>

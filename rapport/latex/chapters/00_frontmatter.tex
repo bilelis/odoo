@@ -1,0 +1,131 @@
+% ============================================================================
+% Page de garde ISAAS Sfax (Logos & Bleu), Remerciements, Sommaire & Intro
+% ============================================================================
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Cadre académique bleu marine prêt à imprimer
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[isaasnavy, line width=1.6pt]
+    ([xshift=1.2cm,yshift=-1.2cm]current page.north west)
+    rectangle
+    ([xshift=-1.2cm,yshift=1.2cm]current page.south east);
+  \draw[isaasblue, line width=0.5pt]
+    ([xshift=1.35cm,yshift=-1.35cm]current page.north west)
+    rectangle
+    ([xshift=-1.35cm,yshift=1.35cm]current page.south east);
+  \fill[isaasnavy]
+    ([xshift=1.2cm,yshift=-1.2cm]current page.north west)
+    rectangle
+    ([xshift=-1.2cm,yshift=-1.48cm]current page.north east);
+\end{tikzpicture}
+
+% En-tête officiel avec logos ISAAS Sfax (gauche) et Université de Sfax (droite)
+\vspace*{-0.5cm}
+\noindent
+\begin{minipage}[c]{0.19\textwidth}
+  \centering
+  \includegraphics[height=2.2cm,keepaspectratio]{assets/logo_isaas.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.58\textwidth}
+  \centering
+  {\footnotesize \textbf{\color{isaasnavy} RÉPUBLIQUE TUNISIENNE}}\\[0.08cm]
+  {\scriptsize MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE}\\[0.1cm]
+  {\small \textbf{\color{isaasnavy} UNIVERSITÉ DE SFAX}}\\[0.06cm]
+  {\footnotesize \textbf{\color{isaasblue} INSTITUT SUPÉRIEUR D'ADMINISTRATION DES AFFAIRES DE SFAX (ISAAS)}}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.19\textwidth}
+  \centering
+  \includegraphics[height=2.2cm,keepaspectratio]{assets/logo_uss.png}
+\end{minipage}
+
+\vspace{1.0cm}
+
+\begin{center}
+  {\color{isaasnavy}\rule{\linewidth}{1.0pt}}\\[0.3cm]
+  {\LARGE \textbf{\color{isaasnavy} PROJET DE FIN D'ANNÉE}}\\[0.2cm]
+  {\large \textit{En vue de l'obtention de la Licence en Informatique de Gestion}}\\[0.1cm]
+  {\large \textbf{\color{isaasblue} Parcours : Business Intelligence}}\\[0.2cm]
+  {\color{isaasnavy}\rule{\linewidth}{1.0pt}}\\[1.1cm]
+
+  {\normalsize \textbf{\color{isaasblue} SUJET DU PROJET}}\\[0.35cm]
+  \begin{tcolorbox}[colback=isaastint,colframe=isaasnavy,boxrule=0.8pt,arc=4pt,left=10pt,right=10pt,top=10pt,bottom=10pt]
+    \centering
+    {\Large \textbf{\color{isaasnavy} Conception et développement d'une solution ERP de gestion des réservations et opérations hôtelières sous Odoo 19 Community}}\\[0.25cm]
+    {\large \textit{(Cas d'étude : Conglmen Hotel — Module HotelFlow)}}
+  \end{tcolorbox}
+\end{center}
+
+\vspace{1.3cm}
+
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+  \textbf{\color{isaasnavy} Présenté par :} & \textbf{Bilel Ayari} \& \textbf{Maissa Askri} \\[0.45cm]
+  \textbf{\color{isaasnavy} Dirigé par :}   & \textbf{Mme Dorra Yangui} \textit{(ISAAS Sfax)} \\
+\end{tabularx}
+\end{flushleft}
+
+\vfill
+\begin{center}
+  {\color{isaasnavy}\rule{0.7\linewidth}{0.7pt}}\\[0.2cm]
+  {\large \textbf{\color{isaasnavy} Année universitaire : 2026 – 2027}}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\pagestyle{plain}
+
+% Remerciements & Dédicaces regroupés proprement sur 1 page
+\chapter*{Remerciements \& Dédicaces}
+\addcontentsline{toc}{chapter}{Remerciements \& Dédicaces}
+
+\section*{Remerciements}
+Nous adressons nos sincères remerciements à notre encadrante académique, \textbf{Mme Dorra Yangui}, pour son accompagnement attentif, sa disponibilité et la pertinence de ses orientations méthodologiques tout au long de ce Projet de Fin d'Année.
+
+Nous exprimons également notre gratitude envers le corps enseignant et l'administration de l'\textbf{Institut Supérieur d'Administration des Affaires de Sfax (ISAAS)} ainsi que de l'\textbf{Université de Sfax} pour la qualité de la formation dispensée en Informatique de Gestion, parcours \textit{Business Intelligence}.
+
+\section*{Dédicaces}
+\textit{À nos parents, pour leur soutien indéfectible, leur patience et leurs sacrifices qui ont rendu possible notre réussite universitaire. À nos familles, ami(e)s et collègues de promotion, en témoignage de notre reconnaissance et de notre esprit d'entraide.}
+
+\begin{flushright}
+\textbf{\color{isaasnavy} Bilel Ayari \& Maissa Askri}
+\end{flushright}
+
+\clearpage
+
+% Sommaire compact sur 1 page, puis Liste des figures sur 1 page
+{\footnotesize\setlength{\parskip}{0pt}\setstretch{1.02}
+\tableofcontents
+\clearpage
+\begingroup
+  \setstretch{0.94}
+  \titlespacing*{\chapter}{0pt}{-22pt}{6pt}
+  \let\clearpage\relax
+  \listoffigures
+  \addcontentsline{toc}{chapter}{Liste des figures}
+\endgroup
+}
+\clearpage
+
+% Introduction générale
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{}
+
+La transformation numérique de l'hôtellerie impose aux établissements de disposer d'outils unifiés capables de sécuriser les réservations, automatiser la facturation en dinars tunisiens (TND) et coordonner accueil, ménage et maintenance. Réalisé dans le cadre de la matière Odoo comme projet pratique préparatoire au Projet de Fin d'Études (PFE) autour du cas d'étude \textbf{Conglmen Hotel}, ce travail répond à une problématique concrète : prévenir les doubles réservations, le suivi informel des pannes et la désynchronisation entre occupation et propreté des chambres grâce au module \textbf{HotelFlow} (\texttt{hotel\_flow}) développé sous \textbf{Odoo 19 Community}.
+
+Ce rapport s'articule en sept chapitres :
+\begin{itemize}
+  \item \textbf{\color{isaasnavy}Chapitre 1} : cadrage du cas d'étude, problématique, comparatif des PMS existants et parcours hôtelier.
+  \item \textbf{\color{isaasnavy}Chapitre 2} : acteurs, sécurité RBAC, besoins, cartographie fonctionnelle et cas d'utilisation général.
+  \item \textbf{\color{isaasnavy}Chapitre 3} : environnement matériel, architecture multi-couches, déploiement et pile logicielle.
+  \item \textbf{\color{isaasnavy}Chapitre 4} : règles de gestion, Modèle Conceptuel de Données (MCD) et fonctionnement du framework Odoo 19.
+  \item \textbf{\color{isaasnavy}Chapitres 5 à 7} : conception détaillée, diagrammes UML, graphiques d'exploitation et captures réelles des trois pôles fonctionnels (Référentiel Chambres/Clients, Réservations/Dashboard KPI, puis \textit{Tape Chart} OWL 2, \textit{Housekeeping} et \textit{Maintenance}) et validation automatisée.
+\end{itemize}
+
+\clearpage
+\pagestyle{isaasbody}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter\ : #1}{}}

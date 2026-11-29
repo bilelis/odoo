@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hotel_room_user,hotel.room.user,model_hotel_room,group_hotel_user,1,0,0,0
+access_hotel_room_manager,hotel.room.manager,model_hotel_room,group_hotel_manager,1,1,1,1
+access_hotel_guest_user,hotel.guest.user,model_hotel_guest,group_hotel_user,1,1,1,0
+access_hotel_guest_manager,hotel.guest.manager,model_hotel_guest,group_hotel_manager,1,1,1,1
+access_hotel_reservation_user,hotel.reservation.user,model_hotel_reservation,group_hotel_user,1,1,1,0
+access_hotel_reservation_manager,hotel.reservation.manager,model_hotel_reservation,group_hotel_manager,1,1,1,1
+access_hotel_housekeeping_user,hotel.housekeeping.user,model_hotel_housekeeping,group_hotel_user,1,1,1,0
+access_hotel_housekeeping_manager,hotel.housekeeping.manager,model_hotel_housekeeping,group_hotel_manager,1,1,1,1
+access_hotel_maintenance_user,hotel.maintenance.user,model_hotel_maintenance,group_hotel_user,1,1,1,0
+access_hotel_maintenance_manager,hotel.maintenance.manager,model_hotel_maintenance,group_hotel_manager,1,1,1,1
+access_hotel_dashboard_user,hotel.dashboard.user,model_hotel_dashboard,group_hotel_user,1,1,1,1
+access_hotel_dashboard_manager,hotel.dashboard.manager,model_hotel_dashboard,group_hotel_manager,1,1,1,1

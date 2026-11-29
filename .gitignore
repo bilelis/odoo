@@ -1,0 +1,33 @@
+# Dependencies & Virtual Environments
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Local Runtime SQLite DB & Logs
+HotelFlow/database/*.db
+*.log
+
+# LaTeX Intermediate Build Files (keep compiled main.pdf)
+rapport/latex/*.aux
+rapport/latex/*.log
+rapport/latex/*.toc
+rapport/latex/*.lof
+rapport/latex/*.lot
+rapport/latex/*.out
+rapport/latex/*.fls
+rapport/latex/*.fdb_latexmk
+rapport/latex/*.synctex.gz
+
+# Regenerable Intermediate Audio & QA Stills (keep final renders & public audio)
+marketing_video/assets/audio/
+marketing_video/out/preview_stills/
+marketing_video/out/final_qa/
+
+# OS Artifacts
+.DS_Store
+Thumbs.db

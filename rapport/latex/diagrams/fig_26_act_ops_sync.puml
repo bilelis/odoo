@@ -1,0 +1,94 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+left to right direction
+rectangle "Flux Front-Office" #EFF6FF {
+  card "Check-Out\n(Completed)" as CO
+  card "Chambre\nAvailable + Dirty" as RM_D
+  card "Chambre\nAvailable + Clean" as RM_C
+  card "Check-In\nAutorisé" as CI
+}
+rectangle "Housekeeping (HK/YYYY/XXXX)" #FEF9C3 {
+  card "To Clean\n(Pending)" as HK_P
+  card "Cleaning\n(In Progress)" as HK_I
+  card "Clean / Inspected" as HK_D
+}
+rectangle "Maintenance (MT/YYYY/XXXX)" #FEE2E2 {
+  card "Ticket Bloquant\n(Reported / In Repair)" as MT_O
+  card "Chambre\nMaintenance" as RM_M
+  card "Ticket Résolu\n(Resolved)" as MT_R
+}
+
+CO --> RM_D
+CO --> HK_P : création auto
+HK_P --> HK_I : action_start()
+HK_I --> HK_D : action_mark_clean()
+HK_D --> RM_C : synchronise propreté
+RM_C --> CI
+RM_C ..> RM_M : block_room=True
+MT_O --> RM_M : bloque vente
+MT_O --> MT_R : action_resolve()
+MT_R --> RM_C : si 0 autre ticket bloquant
+@enduml

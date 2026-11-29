@@ -1,0 +1,89 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+left to right direction
+actor "Réceptionniste" as Rec
+actor "Agent Housekeeping" as HK
+actor "Technicien Maintenance" as Tech
+
+rectangle "Pôle 3 : Tape Chart OWL 2, Housekeeping & Maintenance" {
+  usecase "Visualiser Tape Chart (7j/14j/21j)" as U1
+  usecase "Réserver sur cellule & Drawer" as U2
+  usecase "Déplacer séjour (Drag-and-Drop)" as U3
+  usecase "Exécuter / Inspecter ménage (HK)" as U4
+  usecase "Basculer propreté chambre" as U5
+  usecase "Déclarer / Résoudre ticket (MT)" as U6
+  usecase "Bloquer / Libérer chambre" as U7
+}
+
+Rec --> U1
+Rec --> U5
+Rec --> U6
+HK --> U4
+Tech --> U6
+U1 <.. U2 : <<extend>>
+U1 <.. U3 : <<extend>>
+U6 ..> U7 : <<include>>
+@enduml

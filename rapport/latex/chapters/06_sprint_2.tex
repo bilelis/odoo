@@ -1,0 +1,51 @@
+% ============================================================================
+% Chapitre 6 : Sprint 2 — Réservations et Tableau de bord KPI
+% ============================================================================
+
+\chapter[Pôle 2 : Réservations \& Dashboard KPI]{Pôle 2 : Réservations et Tableau de bord KPI}
+
+\section{Périmètre et dynamique tarifaire en TND}
+
+Appuyé sur les référentiels du chapitre précédent, ce chapitre couvre le cœur transactionnel de \textbf{HotelFlow} : la classe \texttt{hotel.reservation} (dotée du contrôle anti-conflit \texttt{SELECT ... FOR UPDATE} et du gel tarifaire) ainsi que le tableau de bord opérationnel \texttt{hotel.dashboard} complété par les vues \textit{Calendrier}, \textit{Pivot} et \textit{Graphique}.
+
+La \textbf{Figure~\ref{fig:chart_stays_revenue}} illustre concrètement le comportement financier du module : d'une part la contribution en TND des six réservations initiales selon leur état (pour un total actif de \texttt{3\,320 DT} hors dossier annulé), et d'autre part la protection du tarif conclu contre toute révision ultérieure du catalogue (\texttt{750 DT} conservés sur 5 nuits à \texttt{150 DT} malgré une hausse ultérieure à \texttt{300 DT/nuit}).
+
+\pumlfigure{diagrams/fig_chart_stays_revenue}{Revenus des séjours en TND et impact concret du gel tarifaire}{fig:chart_stays_revenue}
+
+\section{Modélisation dynamique et algorithmes de réservation}
+
+La \textbf{Figure~\ref{fig:uc_sprint2}} présente les cas d'utilisation liés aux réservations et au pilotage front-desk, complétée par le diagramme d'états-transitions d'une réservation (\textbf{Figure~\ref{fig:state_res}}) qui montre l'effet exact de chaque action sur la disponibilité et la propreté de la chambre.
+
+\pumlfigure{diagrams/fig_15_uc_sprint2}{Diagramme de cas d'utilisation détaillé — Réservations \& KPI}{fig:uc_sprint2}
+\pumlfigure{diagrams/fig_16_state_reservation}{Diagramme d'états-transitions — Cycle de vie d'une réservation}{fig:state_res}
+
+L'algorithme anti-chevauchement (\textbf{Figure~\ref{fig:act_overlap}}) acquiert un verrou ligne PostgreSQL sur \texttt{hotel\_room} puis teste l'intersection stricte sur intervalle semi-ouvert $[\text{check\_in},\, \text{check\_out}[$, bloquant toute double réservation tout en autorisant un départ et une arrivée le même jour.
+
+\pumlfigure{diagrams/fig_17_act_overlap}{Diagramme d'activité — Contrôle anti-chevauchement avec verrou FOR UPDATE}{fig:act_overlap}
+
+Les trois diagrammes de séquence suivants illustrent les flux clés : la création avec copie et gel de \texttt{price\_per\_night} (\textbf{Figure~\ref{fig:seq_res_create}}), les transitions \textit{Confirm $\rightarrow$ Check-In $\rightarrow$ Check-Out} avec création automatique d'un ordre de nettoyage (\textbf{Figure~\ref{fig:seq_res_lifecycle}}), et le rafraîchissement des cartes KPI (\textbf{Figure~\ref{fig:seq_dashboard}}).
+
+\pumlfigure{diagrams/fig_18_seq_res_create}{Diagramme de séquence — Création de réservation et gel tarifaire TND}{fig:seq_res_create}
+\pumlfigure{diagrams/fig_19_seq_res_lifecycle}{Diagramme de séquence — Transitions Confirm, Check-In et Check-Out}{fig:seq_res_lifecycle}
+\pumlfigure{diagrams/fig_20_seq_dashboard}{Diagramme de séquence — Tableau de bord Front-Desk KPI}{fig:seq_dashboard}
+
+\section{Conception objet et modèle physique des réservations}
+
+La \textbf{Figure~\ref{fig:class_sprint2}} expose \texttt{HotelReservation} et \texttt{HotelDashboard}. Selon les règles de passage au MLD, \texttt{HotelReservation} devient la table \texttt{hotel\_reservation} portant les clés étrangères restrictives \texttt{guest\_id} et \texttt{room\_id}, tandis que les relations $N\text{–}N$ de \texttt{HotelDashboard} génèrent des tables d'association (\texttt{\_rel}). La \textbf{Figure~\ref{fig:mpd_sprint2}} détaille ce schéma physique indexé.
+
+\pumlfigure{diagrams/fig_21_class_sprint2}{Diagramme de classes — Réservations \& Dashboard KPI}{fig:class_sprint2}
+\pumlfigure{diagrams/fig_22_mpd_sprint2}{Modèle Physique de Données (MPD) — Réservations \& Dashboard sous PostgreSQL 17}{fig:mpd_sprint2}
+
+\section{Réalisation et captures Front-Desk KPI}
+
+La \textbf{Figure~\ref{fig:cap_dashboard}} présente la capture réelle du tableau de bord \textit{Conglmen Hotel — Front Desk} affichant les compteurs temps réel (\texttt{Total Rooms : 6}, \texttt{Available : 2}, \texttt{Occupied : 3}, \texttt{Reservations : 8}, \texttt{Today's Check-Ins : 2}, \texttt{Check-Outs : 1}) et les accès directs au \textit{Tape Chart}.
+\begin{itemize}
+  \item \textbf{Objectifs du graphique / tableau de bord} : offrir dès l'ouverture une synthèse exploitable de l'occupation, des mouvements du jour et des revenus TND (complétée par les vues \textit{Pivot} et \textit{Graphique}).
+  \item \textbf{Avantages du graphique / tableau de bord} : chaque carte KPI est cliquable et ouvre directement les fiches filtrées correspondantes sans navigation complexe.
+\end{itemize}
+
+\screenfigure{../captures/01_dashboard.png}{Réalisation — Tableau de bord opérationnel Front-Desk KPI (\textit{Conglmen Hotel})}{fig:cap_dashboard}
+
+La \textbf{Figure~\ref{fig:cap_reservations}} montre la liste des réservations avec filtrage latéral \textit{SearchPanel} (statut et chambre) et tarification calculée en \texttt{DT}. Le \textbf{Chapitre 7} clôture le développement avec le planning visuel interactif et la coordination d'étage.
+
+\screenfigure{../captures/03_reservations.png}{Réalisation — Liste des réservations avec SearchPanel et tarification TND}{fig:cap_reservations}

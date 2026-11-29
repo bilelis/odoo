@@ -1,0 +1,7 @@
+{
+  "name": "hotelflow-marketing-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "High-retention Tunisian/French/English product presentation & marketing reel for HotelFlow (Odoo 19)",
+  "main": "src/index.ts"
+}

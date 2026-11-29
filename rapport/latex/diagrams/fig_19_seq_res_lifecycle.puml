@@ -1,0 +1,92 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+autonumber
+actor "Réceptionniste" as Rec
+participant "Vue Form/List" as UI
+participant "Contrôleur RPC" as Ctrl
+participant "hotel.reservation" as Svc
+database "PostgreSQL 17" as DB
+
+Rec -> UI : action_confirm()
+UI -> Ctrl : Confirmer dossier
+Ctrl -> DB : Vérifier dispo & UPDATE status='confirmed'
+
+Rec -> UI : action_check_in()
+Ctrl -> Svc : Verrouiller chambre (FOR UPDATE)
+alt Chambre Occupied, Maintenance ou Dirty/Cleaning
+  Svc --> UI : UserError (Check-In refusé)
+else Chambre Available & Propre
+  Svc -> DB : status='checked_in' & room.status='occupied'
+end
+
+Rec -> UI : action_check_out()
+Ctrl -> Svc : Vérifier status='checked_in'
+Svc -> DB : status='completed', room='available', hk_state='dirty'
+opt Aucun ordre HK ouvert
+  Svc -> DB : INSERT INTO hotel_housekeeping (checkout)
+end
+Svc --> UI : Séjour clôturé
+@enduml

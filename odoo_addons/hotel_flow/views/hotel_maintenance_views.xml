@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hotel_maintenance_view_search" model="ir.ui.view">
+        <field name="name">hotel.maintenance.search</field>
+        <field name="model">hotel.maintenance</field>
+        <field name="arch" type="xml">
+            <search string="Search Maintenance Tickets">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="room_id"/>
+                <field name="assigned_to_id"/>
+                <separator/>
+                <filter name="open_tickets" string="Open Issues" domain="[('status', 'in', ('reported', 'in_progress'))]"/>
+                <filter name="blocking_rooms" string="Blocking Rooms" domain="[('block_room', '=', True), ('status', 'in', ('reported', 'in_progress'))]"/>
+                <group>
+                    <filter name="group_by_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_by_room" string="Room" context="{'group_by': 'room_id'}"/>
+                </group>
+                <searchpanel>
+                    <field name="status" string="Ticket Status" icon="fa-wrench" enable_counters="1"/>
+                    <field name="category" string="Category" icon="fa-tags" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="hotel_maintenance_view_list" model="ir.ui.view">
+        <field name="name">hotel.maintenance.list</field>
+        <field name="model">hotel.maintenance</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Tickets"
+                  decoration-warning="status == 'reported'"
+                  decoration-info="status == 'in_progress'"
+                  decoration-success="status == 'resolved'"
+                  decoration-muted="status == 'cancelled'">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="name" string="Ticket"/>
+                <field name="title"/>
+                <field name="room_id"/>
+                <field name="category"/>
+                <field name="priority"/>
+                <field name="block_room" widget="boolean_toggle"/>
+                <field name="request_date"/>
+                <field name="assigned_to_id" widget="many2one_avatar_user"/>
+                <field name="estimated_cost" widget="monetary" sum="Total Repair Cost"/>
+                <field name="status" widget="badge"
+                       decoration-warning="status == 'reported'"
+                       decoration-info="status == 'in_progress'"
+                       decoration-success="status == 'resolved'"
+                       decoration-danger="status == 'cancelled'"/>
+                <button name="action_start_repair" string="Start" type="object" icon="fa-wrench"
+                        invisible="status != 'reported'"/>
+                <button name="action_resolve" string="Resolve" type="object" icon="fa-check"
+                        invisible="status not in ('reported', 'in_progress')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_maintenance_view_kanban" model="ir.ui.view">
+        <field name="name">hotel.maintenance.kanban</field>
+        <field name="model">hotel.maintenance</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" class="o_conglmen_kanban">
+                <field name="currency_id"/>
+                <field name="block_room"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_conglmen_kanban_card">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="fs-6"><field name="room_id"/></strong>
+                                <field name="status" widget="badge"
+                                       decoration-warning="status == 'reported'"
+                                       decoration-info="status == 'in_progress'"
+                                       decoration-success="status == 'resolved'"
+                                       decoration-danger="status == 'cancelled'"/>
+                            </div>
+                            <div class="fw-semibold"><field name="title"/></div>
+                            <div class="text-muted small">
+                                <field name="name"/> • <field name="category"/>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="o_conglmen_price"><field name="estimated_cost" widget="monetary"/></span>
+                                <field name="assigned_to_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="hotel_maintenance_view_form" model="ir.ui.view">
+        <field name="name">hotel.maintenance.form</field>
+        <field name="model">hotel.maintenance</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Ticket" class="o_conglmen_form">
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <header>
+                    <button name="action_start_repair" string="Start Repair" type="object" class="btn-primary"
+                            invisible="status != 'reported'"/>
+                    <button name="action_resolve" string="Mark Resolved &amp; Reopen Room" type="object" class="btn-primary"
+                            invisible="status not in ('reported', 'in_progress')"/>
+                    <button name="action_cancel" string="Cancel Ticket" type="object"
+                            invisible="status not in ('reported', 'in_progress')"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="reported,in_progress,resolved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <span class="text-muted small text-uppercase">Conglmen Hotel • Maintenance</span>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h3>
+                            <field name="title" placeholder="Describe the issue (e.g. AC Cooling Repair)"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <group string="Location &amp; Impact">
+                            <field name="room_id" readonly="status in ('resolved', 'cancelled')"/>
+                            <field name="category"/>
+                            <field name="priority"/>
+                            <field name="block_room" readonly="status in ('resolved', 'cancelled')"/>
+                        </group>
+                        <group string="Schedule &amp; Cost (TND)">
+                            <field name="request_date"/>
+                            <field name="resolved_date" readonly="1" invisible="not resolved_date"/>
+                            <field name="assigned_to_id"/>
+                            <field name="estimated_cost" widget="monetary"/>
+                        </group>
+                    </group>
+                    <group string="Issue Details">
+                        <field name="description" nolabel="1" placeholder="Details of the issue, parts replaced, technician notes..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_maintenance" model="ir.actions.act_window">
+        <field name="name">Maintenance</field>
+        <field name="res_model">hotel.maintenance</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="hotel_maintenance_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No maintenance issues reported</p>
+            <p>Log room repairs in TND. Blocking tickets automatically place rooms under Maintenance until resolved.</p>
+        </field>
+    </record>
+</odoo>

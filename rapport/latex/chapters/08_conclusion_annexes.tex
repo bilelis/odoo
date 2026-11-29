@@ -1,0 +1,43 @@
+% ============================================================================
+% Conclusion générale, Bibliographie et Annexe synthétique
+% ============================================================================
+
+\chapter*{Conclusion générale, Bibliographie \& Annexe}
+\addcontentsline{toc}{chapter}{Conclusion générale, Bibliographie \& Annexe}
+\markboth{Conclusion générale \& Annexe}{}
+
+\section*{Conclusion générale}
+\addcontentsline{toc}{section}{Conclusion générale}
+
+Ce projet a permis de concevoir, modéliser et implémenter \textbf{HotelFlow} (\texttt{hotel\_flow}), une solution ERP hôtelière intégrée à \textbf{Odoo 19 Community} et adaptée au cas d'étude \textbf{Conglmen Hotel} en dinars tunisiens (TND). Structurée en trois pôles fonctionnels complémentaires, l'application couvre l'ensemble du périmètre visé : référentiel sécurisé des chambres et clients, moteur transactionnel de réservations verrouillé par \texttt{SELECT ... FOR UPDATE}, gel tarifaire, tableau de bord front-desk KPI, planning matriciel interactif \textit{Tape Chart} sous OWL 2 et synchronisation automatisée avec le \textit{Housekeeping} et la \textit{Maintenance}.
+
+Les principaux défis techniques surmontés concernent l'isolation des réservations concurrentes en base PostgreSQL, le maintien du tarif historique face aux évolutions catalogue, l'affichage lisible des départs/arrivées du même jour via un décalage à la demi-journée sous OWL 2 et la cohérence stricte entre occupation commerciale, propreté et pannes bloquantes. La suite automatisée \texttt{TransactionCase} confirme le bon fonctionnement global avec \textbf{7 méthodes de test réussies} (\texttt{0 failed, 0 error(s)}).
+
+Trois perspectives concrètes prolongeront ce travail en contexte industriel : l'intégration avec la comptabilité Odoo (\texttt{account.move}) pour la facturation des séjours et taxes locales, l'ouverture d'un portail de réservation en ligne (\texttt{website} / Channel Manager), et l'extension décisionnelle calculant le \textbf{RevPAR} et l'\textbf{ADR} pluriannuels.
+
+{\titlespacing*{\section}{0pt}{5pt}{2pt}
+\footnotesize\setstretch{1.12}
+\section*{Bibliographie}
+\addcontentsline{toc}{section}{Bibliographie}
+
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item Odoo S.A., \textit{Odoo 19.0 Documentation — ORM API \& Web Framework OWL}, 2026 : \url{https://www.odoo.com/documentation/19.0/}
+  \item PostgreSQL Global Development Group, \textit{PostgreSQL 17 Documentation — Explicit Locking (FOR UPDATE)}, 2026 : \url{https://www.postgresql.org/docs/17/index.html}
+  \item Python Software Foundation, \textit{Python 3.12 Documentation}, 2026 : \url{https://docs.python.org/3/}
+  \item PlantUML Team, \textit{PlantUML Reference Guide}, 2026 : \url{https://plantuml.com/}
+\end{enumerate}
+
+\section*{Annexe : Cartographie des modèles et méthodes HotelFlow}
+\addcontentsline{toc}{section}{Annexe : Cartographie des modèles et méthodes HotelFlow}
+
+{\raggedright
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \texttt{hotel.room} (\texttt{hotel\_room}) : \texttt{action\_mark\_clean()}, \texttt{action\_mark\_dirty()}, \texttt{action\_view\_*()}.
+  \item \texttt{hotel.guest} (\texttt{hotel\_guest}) : métriques \texttt{\_compute\_guest\_metrics()}, \texttt{action\_view\_reservations()}.
+  \item \texttt{hotel.reservation} (\texttt{HF/}) : \texttt{action\_confirm()}, \texttt{action\_check\_in()}, \texttt{action\_check\_out()}, \texttt{action\_cancel()}, \texttt{get\_tape\_chart\_data()}, \texttt{move\_or\_resize\_reservation()}.
+  \item \texttt{hotel.housekeeping} (\texttt{hotel\_housekeeping}, \texttt{HK/}) : \texttt{action\_start()}, \texttt{action\_mark\_clean()}, \texttt{action\_inspect()}.
+  \item \texttt{hotel.maintenance} (\texttt{hotel\_maintenance}, \texttt{MT/}) : \texttt{action\_start\_repair()}, \texttt{action\_resolve()}, \texttt{action\_cancel()}.
+  \item \texttt{hotel.dashboard} (\texttt{TransientModel}) : \texttt{action\_open\_dashboard()}, \texttt{action\_refresh\_dashboard()}.
+\end{itemize}
+}
+}

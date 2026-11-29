@@ -1,0 +1,104 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+top to bottom direction
+skinparam componentStyle rectangle
+
+package "Couche Présentation (Navigateur Web)" {
+  [Vues XML / QWeb Odoo\n(List, Form, Kanban, Calendar, Pivot, Graph, SearchPanel)] as Views
+  [Composant Réactif OWL 2\n(HotelTapeChart : tape_chart.js / .xml / .scss)] as OWL
+}
+
+package "Couche Contrôleur & Sécurité (HTTP / JSON-RPC Port 8069)" {
+  [Contrôleur Web Odoo & Services ORM] as RPC
+  [Contrôle d'accès RBAC (group_hotel_user / manager)] as SEC
+}
+
+package "Couche Métier ORM Python 3.12 (hotel_flow)" {
+  [hotel.room & hotel.guest] as M_Ref
+  [hotel.reservation\n(Cycle séjour & FOR UPDATE)] as M_Res
+  [hotel.housekeeping & hotel.maintenance] as M_Ops
+  [hotel.dashboard (TransientModel)] as M_Dash
+}
+
+database "Couche Données PostgreSQL 17 (Port 5433 — Base 'hotel')" {
+  [Tables SQL & Contraintes UNIQUE / CHECK / FK] as PG
+}
+
+Views --> RPC
+OWL --> RPC : useService("orm")
+RPC --> SEC
+SEC --> M_Ref
+SEC --> M_Res
+SEC --> M_Ops
+SEC --> M_Dash
+M_Res ..> M_Ref : verrouillage & statut
+M_Res ..> M_Ops : Check-Out -> HK
+M_Ops ..> M_Ref : Blocage Maintenance
+M_Dash ..> M_Res : agrégation KPI
+M_Ref --> PG
+M_Res --> PG : SELECT ... FOR UPDATE
+M_Ops --> PG
+@enduml

@@ -1,0 +1,88 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+autonumber
+actor "Réceptionniste" as Rec
+participant "Vue Form XML" as UI
+participant "Contrôleur RPC" as Ctrl
+participant "Modèle hotel.guest" as Svc
+database "PostgreSQL 17" as DB
+
+Rec -> UI : Saisir nom, téléphone, email, CIN/passeport
+UI -> Ctrl : call_kw('hotel.guest', 'create')
+Ctrl -> Svc : Nettoyer chaînes & _check_guest_fields()
+alt Nom vide ou email invalide
+  Svc --> UI : ValidationError
+else Dossier valide
+  Svc -> DB : INSERT INTO hotel_guest
+  Svc -> DB : Lire séjours liés (hotel_reservation)
+  loop Pour chaque séjour r du client
+    opt r.status != 'cancelled'
+      Svc -> Svc : total_spent += r.total_price
+    end
+  end
+  Svc --> UI : Fiche + compteur Stays + total_spent (TND)
+end
+@enduml

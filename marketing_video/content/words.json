@@ -1,0 +1,1154 @@
+[
+  {
+    "word": "مازلت",
+    "start": 0.03,
+    "end": 0.383,
+    "startFrame": 1,
+    "endFrame": 11,
+    "sceneIndex": 0
+  },
+  {
+    "word": "تخدم",
+    "start": 0.383,
+    "end": 0.666,
+    "startFrame": 11,
+    "endFrame": 20,
+    "sceneIndex": 0
+  },
+  {
+    "word": "بالأوراق",
+    "start": 0.666,
+    "end": 1.231,
+    "startFrame": 20,
+    "endFrame": 37,
+    "sceneIndex": 0
+  },
+  {
+    "word": "والـExcel",
+    "start": 1.231,
+    "end": 1.867,
+    "startFrame": 37,
+    "endFrame": 56,
+    "sceneIndex": 0
+  },
+  {
+    "word": "في",
+    "start": 1.867,
+    "end": 2.008,
+    "startFrame": 56,
+    "endFrame": 60,
+    "sceneIndex": 0
+  },
+  {
+    "word": "الأوتيل",
+    "start": 2.008,
+    "end": 2.503,
+    "startFrame": 60,
+    "endFrame": 75,
+    "sceneIndex": 0
+  },
+  {
+    "word": "متاعك؟",
+    "start": 2.503,
+    "end": 2.856,
+    "startFrame": 75,
+    "endFrame": 86,
+    "sceneIndex": 0
+  },
+  {
+    "word": "شوف",
+    "start": 2.856,
+    "end": 3.068,
+    "startFrame": 86,
+    "endFrame": 92,
+    "sceneIndex": 0
+  },
+  {
+    "word": "معايا",
+    "start": 3.068,
+    "end": 3.422,
+    "startFrame": 92,
+    "endFrame": 103,
+    "sceneIndex": 0
+  },
+  {
+    "word": "HotelFlow",
+    "start": 3.422,
+    "end": 4.058,
+    "startFrame": 103,
+    "endFrame": 122,
+    "sceneIndex": 0
+  },
+  {
+    "word": "على",
+    "start": 4.058,
+    "end": 4.27,
+    "startFrame": 122,
+    "endFrame": 128,
+    "sceneIndex": 0
+  },
+  {
+    "word": "Odoo",
+    "start": 4.27,
+    "end": 4.552,
+    "startFrame": 128,
+    "endFrame": 137,
+    "sceneIndex": 0
+  },
+  {
+    "word": "19",
+    "start": 4.552,
+    "end": 4.693,
+    "startFrame": 137,
+    "endFrame": 141,
+    "sceneIndex": 0
+  },
+  {
+    "word": "كيفاش",
+    "start": 4.693,
+    "end": 5.047,
+    "startFrame": 141,
+    "endFrame": 151,
+    "sceneIndex": 0
+  },
+  {
+    "word": "يمشّي",
+    "start": 5.047,
+    "end": 5.4,
+    "startFrame": 151,
+    "endFrame": 162,
+    "sceneIndex": 0
+  },
+  {
+    "word": "كلّ",
+    "start": 5.4,
+    "end": 5.612,
+    "startFrame": 162,
+    "endFrame": 168,
+    "sceneIndex": 0
+  },
+  {
+    "word": "شيء",
+    "start": 5.612,
+    "end": 5.824,
+    "startFrame": 168,
+    "endFrame": 175,
+    "sceneIndex": 0
+  },
+  {
+    "word": "لايف!",
+    "start": 5.824,
+    "end": 6.107,
+    "startFrame": 175,
+    "endFrame": 183,
+    "sceneIndex": 0
+  },
+  {
+    "word": "أول",
+    "start": 6.167,
+    "end": 6.446,
+    "startFrame": 185,
+    "endFrame": 193,
+    "sceneIndex": 1
+  },
+  {
+    "word": "ما",
+    "start": 6.48,
+    "end": 6.558,
+    "startFrame": 194,
+    "endFrame": 197,
+    "sceneIndex": 1
+  },
+  {
+    "word": "تحلّ",
+    "start": 6.625,
+    "end": 6.882,
+    "startFrame": 199,
+    "endFrame": 206,
+    "sceneIndex": 1
+  },
+  {
+    "word": "السيستام،",
+    "start": 6.882,
+    "end": 7.374,
+    "startFrame": 206,
+    "endFrame": 221,
+    "sceneIndex": 1
+  },
+  {
+    "word": "الـDashboard",
+    "start": 7.653,
+    "end": 8.1,
+    "startFrame": 230,
+    "endFrame": 243,
+    "sceneIndex": 1
+  },
+  {
+    "word": "يورّيك",
+    "start": 8.122,
+    "end": 8.48,
+    "startFrame": 244,
+    "endFrame": 254,
+    "sceneIndex": 1
+  },
+  {
+    "word": "الأوتيل",
+    "start": 8.491,
+    "end": 8.893,
+    "startFrame": 255,
+    "endFrame": 267,
+    "sceneIndex": 1
+  },
+  {
+    "word": "الكلّ",
+    "start": 8.893,
+    "end": 9.162,
+    "startFrame": 267,
+    "endFrame": 275,
+    "sceneIndex": 1
+  },
+  {
+    "word": "قدّام",
+    "start": 9.229,
+    "end": 9.497,
+    "startFrame": 277,
+    "endFrame": 285,
+    "sceneIndex": 1
+  },
+  {
+    "word": "عينيك:",
+    "start": 9.497,
+    "end": 9.855,
+    "startFrame": 285,
+    "endFrame": 296,
+    "sceneIndex": 1
+  },
+  {
+    "word": "البيوت",
+    "start": 10.067,
+    "end": 10.425,
+    "startFrame": 302,
+    "endFrame": 313,
+    "sceneIndex": 1
+  },
+  {
+    "word": "الفارغة،",
+    "start": 10.425,
+    "end": 10.972,
+    "startFrame": 313,
+    "endFrame": 329,
+    "sceneIndex": 1
+  },
+  {
+    "word": "اللي",
+    "start": 11.24,
+    "end": 11.43,
+    "startFrame": 337,
+    "endFrame": 343,
+    "sceneIndex": 1
+  },
+  {
+    "word": "فيهم",
+    "start": 11.475,
+    "end": 11.788,
+    "startFrame": 344,
+    "endFrame": 354,
+    "sceneIndex": 1
+  },
+  {
+    "word": "كليونات،",
+    "start": 11.821,
+    "end": 12.28,
+    "startFrame": 355,
+    "endFrame": 368,
+    "sceneIndex": 1
+  },
+  {
+    "word": "ووصول",
+    "start": 12.537,
+    "end": 12.816,
+    "startFrame": 376,
+    "endFrame": 384,
+    "sceneIndex": 1
+  },
+  {
+    "word": "اليوم.",
+    "start": 12.816,
+    "end": 13.107,
+    "startFrame": 384,
+    "endFrame": 393,
+    "sceneIndex": 1
+  },
+  {
+    "word": "شوف",
+    "start": 13.197,
+    "end": 13.475,
+    "startFrame": 396,
+    "endFrame": 404,
+    "sceneIndex": 2
+  },
+  {
+    "word": "الفورمولار",
+    "start": 13.475,
+    "end": 14.401,
+    "startFrame": 404,
+    "endFrame": 432,
+    "sceneIndex": 2
+  },
+  {
+    "word": "كيفاش",
+    "start": 14.401,
+    "end": 14.864,
+    "startFrame": 432,
+    "endFrame": 446,
+    "sceneIndex": 2
+  },
+  {
+    "word": "يخدم:",
+    "start": 14.864,
+    "end": 15.234,
+    "startFrame": 446,
+    "endFrame": 457,
+    "sceneIndex": 2
+  },
+  {
+    "word": "نختارو",
+    "start": 15.234,
+    "end": 15.79,
+    "startFrame": 457,
+    "endFrame": 474,
+    "sceneIndex": 2
+  },
+  {
+    "word": "أميرة",
+    "start": 15.79,
+    "end": 16.253,
+    "startFrame": 474,
+    "endFrame": 488,
+    "sceneIndex": 2
+  },
+  {
+    "word": "منصوري،",
+    "start": 16.253,
+    "end": 16.901,
+    "startFrame": 488,
+    "endFrame": 507,
+    "sceneIndex": 2
+  },
+  {
+    "word": "البيت",
+    "start": 16.901,
+    "end": 17.365,
+    "startFrame": 507,
+    "endFrame": 521,
+    "sceneIndex": 2
+  },
+  {
+    "word": "102،",
+    "start": 17.365,
+    "end": 17.735,
+    "startFrame": 521,
+    "endFrame": 532,
+    "sceneIndex": 2
+  },
+  {
+    "word": "والتواريخ...",
+    "start": 17.735,
+    "end": 18.569,
+    "startFrame": 532,
+    "endFrame": 557,
+    "sceneIndex": 2
+  },
+  {
+    "word": "السوم",
+    "start": 18.569,
+    "end": 19.032,
+    "startFrame": 557,
+    "endFrame": 571,
+    "sceneIndex": 2
+  },
+  {
+    "word": "يتحسب",
+    "start": 19.032,
+    "end": 19.495,
+    "startFrame": 571,
+    "endFrame": 585,
+    "sceneIndex": 2
+  },
+  {
+    "word": "320",
+    "start": 19.495,
+    "end": 19.773,
+    "startFrame": 585,
+    "endFrame": 593,
+    "sceneIndex": 2
+  },
+  {
+    "word": "دينار",
+    "start": 19.773,
+    "end": 20.236,
+    "startFrame": 593,
+    "endFrame": 607,
+    "sceneIndex": 2
+  },
+  {
+    "word": "وحدو،",
+    "start": 20.236,
+    "end": 20.699,
+    "startFrame": 607,
+    "endFrame": 621,
+    "sceneIndex": 2
+  },
+  {
+    "word": "نسجّلو",
+    "start": 20.699,
+    "end": 21.255,
+    "startFrame": 621,
+    "endFrame": 638,
+    "sceneIndex": 2
+  },
+  {
+    "word": "ونكونفيرميو!",
+    "start": 21.255,
+    "end": 22.273,
+    "startFrame": 638,
+    "endFrame": 668,
+    "sceneIndex": 2
+  },
+  {
+    "word": "جرّب",
+    "start": 22.363,
+    "end": 22.661,
+    "startFrame": 671,
+    "endFrame": 680,
+    "sceneIndex": 3
+  },
+  {
+    "word": "حدّ",
+    "start": 22.661,
+    "end": 22.885,
+    "startFrame": 680,
+    "endFrame": 687,
+    "sceneIndex": 3
+  },
+  {
+    "word": "يريزيرفي",
+    "start": 22.885,
+    "end": 23.481,
+    "startFrame": 687,
+    "endFrame": 704,
+    "sceneIndex": 3
+  },
+  {
+    "word": "نفس",
+    "start": 23.481,
+    "end": 23.704,
+    "startFrame": 704,
+    "endFrame": 711,
+    "sceneIndex": 3
+  },
+  {
+    "word": "البيت",
+    "start": 23.704,
+    "end": 24.077,
+    "startFrame": 711,
+    "endFrame": 722,
+    "sceneIndex": 3
+  },
+  {
+    "word": "في",
+    "start": 24.077,
+    "end": 24.226,
+    "startFrame": 722,
+    "endFrame": 727,
+    "sceneIndex": 3
+  },
+  {
+    "word": "نفس",
+    "start": 24.226,
+    "end": 24.449,
+    "startFrame": 727,
+    "endFrame": 733,
+    "sceneIndex": 3
+  },
+  {
+    "word": "النهارات؟",
+    "start": 24.449,
+    "end": 25.045,
+    "startFrame": 733,
+    "endFrame": 751,
+    "sceneIndex": 3
+  },
+  {
+    "word": "يتبلوكا",
+    "start": 25.045,
+    "end": 25.566,
+    "startFrame": 751,
+    "endFrame": 767,
+    "sceneIndex": 3
+  },
+  {
+    "word": "طول،",
+    "start": 25.566,
+    "end": 25.864,
+    "startFrame": 767,
+    "endFrame": 776,
+    "sceneIndex": 3
+  },
+  {
+    "word": "زيرو",
+    "start": 25.864,
+    "end": 26.162,
+    "startFrame": 776,
+    "endFrame": 785,
+    "sceneIndex": 3
+  },
+  {
+    "word": "Double",
+    "start": 26.162,
+    "end": 26.609,
+    "startFrame": 785,
+    "endFrame": 798,
+    "sceneIndex": 3
+  },
+  {
+    "word": "Booking!",
+    "start": 26.609,
+    "end": 27.131,
+    "startFrame": 798,
+    "endFrame": 814,
+    "sceneIndex": 3
+  },
+  {
+    "word": "ومن",
+    "start": 27.131,
+    "end": 27.354,
+    "startFrame": 814,
+    "endFrame": 821,
+    "sceneIndex": 3
+  },
+  {
+    "word": "بعد",
+    "start": 27.354,
+    "end": 27.578,
+    "startFrame": 821,
+    "endFrame": 827,
+    "sceneIndex": 3
+  },
+  {
+    "word": "Check-In",
+    "start": 27.578,
+    "end": 28.174,
+    "startFrame": 827,
+    "endFrame": 845,
+    "sceneIndex": 3
+  },
+  {
+    "word": "و",
+    "start": 28.174,
+    "end": 28.323,
+    "startFrame": 845,
+    "endFrame": 850,
+    "sceneIndex": 3
+  },
+  {
+    "word": "Check-Out",
+    "start": 28.323,
+    "end": 28.993,
+    "startFrame": 850,
+    "endFrame": 870,
+    "sceneIndex": 3
+  },
+  {
+    "word": "بكليكة.",
+    "start": 28.993,
+    "end": 29.44,
+    "startFrame": 870,
+    "endFrame": 883,
+    "sceneIndex": 3
+  },
+  {
+    "word": "وفي",
+    "start": 29.5,
+    "end": 29.769,
+    "startFrame": 885,
+    "endFrame": 893,
+    "sceneIndex": 4
+  },
+  {
+    "word": "الـTape",
+    "start": 29.825,
+    "end": 30.104,
+    "startFrame": 895,
+    "endFrame": 903,
+    "sceneIndex": 4
+  },
+  {
+    "word": "Chart،",
+    "start": 30.149,
+    "end": 30.519,
+    "startFrame": 904,
+    "endFrame": 916,
+    "sceneIndex": 4
+  },
+  {
+    "word": "تنقر",
+    "start": 30.866,
+    "end": 31.157,
+    "startFrame": 926,
+    "endFrame": 935,
+    "sceneIndex": 4
+  },
+  {
+    "word": "على",
+    "start": 31.179,
+    "end": 31.347,
+    "startFrame": 935,
+    "endFrame": 940,
+    "sceneIndex": 4
+  },
+  {
+    "word": "أي",
+    "start": 31.358,
+    "end": 31.526,
+    "startFrame": 941,
+    "endFrame": 946,
+    "sceneIndex": 4
+  },
+  {
+    "word": "نهار",
+    "start": 31.571,
+    "end": 31.716,
+    "startFrame": 947,
+    "endFrame": 951,
+    "sceneIndex": 4
+  },
+  {
+    "word": "فارغ",
+    "start": 31.739,
+    "end": 32.007,
+    "startFrame": 952,
+    "endFrame": 960,
+    "sceneIndex": 4
+  },
+  {
+    "word": "تحل",
+    "start": 32.075,
+    "end": 32.332,
+    "startFrame": 962,
+    "endFrame": 970,
+    "sceneIndex": 4
+  },
+  {
+    "word": "ريزيرفاسيون",
+    "start": 32.343,
+    "end": 32.914,
+    "startFrame": 970,
+    "endFrame": 987,
+    "sceneIndex": 4
+  },
+  {
+    "word": "في",
+    "start": 32.936,
+    "end": 33.026,
+    "startFrame": 988,
+    "endFrame": 991,
+    "sceneIndex": 4
+  },
+  {
+    "word": "البلاصة،",
+    "start": 33.026,
+    "end": 33.53,
+    "startFrame": 991,
+    "endFrame": 1006,
+    "sceneIndex": 4
+  },
+  {
+    "word": "ولا",
+    "start": 33.787,
+    "end": 33.966,
+    "startFrame": 1014,
+    "endFrame": 1019,
+    "sceneIndex": 4
+  },
+  {
+    "word": "تكليكي",
+    "start": 34.033,
+    "end": 34.392,
+    "startFrame": 1021,
+    "endFrame": 1032,
+    "sceneIndex": 4
+  },
+  {
+    "word": "عالحجز",
+    "start": 34.403,
+    "end": 34.783,
+    "startFrame": 1032,
+    "endFrame": 1043,
+    "sceneIndex": 4
+  },
+  {
+    "word": "يخرجلك",
+    "start": 34.795,
+    "end": 35.265,
+    "startFrame": 1044,
+    "endFrame": 1058,
+    "sceneIndex": 4
+  },
+  {
+    "word": "الدوسي",
+    "start": 35.298,
+    "end": 35.701,
+    "startFrame": 1059,
+    "endFrame": 1071,
+    "sceneIndex": 4
+  },
+  {
+    "word": "متاعو",
+    "start": 35.735,
+    "end": 36.093,
+    "startFrame": 1072,
+    "endFrame": 1083,
+    "sceneIndex": 4
+  },
+  {
+    "word": "كامل!",
+    "start": 36.16,
+    "end": 36.44,
+    "startFrame": 1085,
+    "endFrame": 1093,
+    "sceneIndex": 4
+  },
+  {
+    "word": "وكي",
+    "start": 36.53,
+    "end": 36.742,
+    "startFrame": 1096,
+    "endFrame": 1102,
+    "sceneIndex": 5
+  },
+  {
+    "word": "يخرج",
+    "start": 36.742,
+    "end": 37.026,
+    "startFrame": 1102,
+    "endFrame": 1111,
+    "sceneIndex": 5
+  },
+  {
+    "word": "الكليون،",
+    "start": 37.026,
+    "end": 37.592,
+    "startFrame": 1111,
+    "endFrame": 1128,
+    "sceneIndex": 5
+  },
+  {
+    "word": "البيت",
+    "start": 37.592,
+    "end": 37.947,
+    "startFrame": 1128,
+    "endFrame": 1138,
+    "sceneIndex": 5
+  },
+  {
+    "word": "تتقلب",
+    "start": 37.947,
+    "end": 38.301,
+    "startFrame": 1138,
+    "endFrame": 1149,
+    "sceneIndex": 5
+  },
+  {
+    "word": "Dirty",
+    "start": 38.301,
+    "end": 38.655,
+    "startFrame": 1149,
+    "endFrame": 1160,
+    "sceneIndex": 5
+  },
+  {
+    "word": "ويتحلّ",
+    "start": 38.655,
+    "end": 39.08,
+    "startFrame": 1160,
+    "endFrame": 1172,
+    "sceneIndex": 5
+  },
+  {
+    "word": "طلب",
+    "start": 39.08,
+    "end": 39.292,
+    "startFrame": 1172,
+    "endFrame": 1179,
+    "sceneIndex": 5
+  },
+  {
+    "word": "Housekeeping",
+    "start": 39.292,
+    "end": 40.142,
+    "startFrame": 1179,
+    "endFrame": 1204,
+    "sceneIndex": 5
+  },
+  {
+    "word": "وحدو:",
+    "start": 40.142,
+    "end": 40.426,
+    "startFrame": 1204,
+    "endFrame": 1213,
+    "sceneIndex": 5
+  },
+  {
+    "word": "يخدمو",
+    "start": 40.426,
+    "end": 40.78,
+    "startFrame": 1213,
+    "endFrame": 1223,
+    "sceneIndex": 5
+  },
+  {
+    "word": "عليها",
+    "start": 40.78,
+    "end": 41.134,
+    "startFrame": 1223,
+    "endFrame": 1234,
+    "sceneIndex": 5
+  },
+  {
+    "word": "لين",
+    "start": 41.134,
+    "end": 41.346,
+    "startFrame": 1234,
+    "endFrame": 1240,
+    "sceneIndex": 5
+  },
+  {
+    "word": "ترجع",
+    "start": 41.346,
+    "end": 41.63,
+    "startFrame": 1240,
+    "endFrame": 1249,
+    "sceneIndex": 5
+  },
+  {
+    "word": "Clean",
+    "start": 41.63,
+    "end": 41.984,
+    "startFrame": 1249,
+    "endFrame": 1260,
+    "sceneIndex": 5
+  },
+  {
+    "word": "&",
+    "start": 41.984,
+    "end": 42.126,
+    "startFrame": 1260,
+    "endFrame": 1264,
+    "sceneIndex": 5
+  },
+  {
+    "word": "Ready!",
+    "start": 42.126,
+    "end": 42.48,
+    "startFrame": 1264,
+    "endFrame": 1274,
+    "sceneIndex": 5
+  },
+  {
+    "word": "وفما",
+    "start": 42.7,
+    "end": 43.061,
+    "startFrame": 1281,
+    "endFrame": 1292,
+    "sceneIndex": 6
+  },
+  {
+    "word": "بيت",
+    "start": 43.102,
+    "end": 43.246,
+    "startFrame": 1293,
+    "endFrame": 1297,
+    "sceneIndex": 6
+  },
+  {
+    "word": "فيها",
+    "start": 43.277,
+    "end": 43.535,
+    "startFrame": 1298,
+    "endFrame": 1306,
+    "sceneIndex": 6
+  },
+  {
+    "word": "بان؟",
+    "start": 43.586,
+    "end": 43.71,
+    "startFrame": 1308,
+    "endFrame": 1311,
+    "sceneIndex": 6
+  },
+  {
+    "word": "تحل",
+    "start": 44.509,
+    "end": 44.777,
+    "startFrame": 1335,
+    "endFrame": 1343,
+    "sceneIndex": 6
+  },
+  {
+    "word": "تيكي",
+    "start": 44.819,
+    "end": 45.035,
+    "startFrame": 1345,
+    "endFrame": 1351,
+    "sceneIndex": 6
+  },
+  {
+    "word": "Maintenance",
+    "start": 45.066,
+    "end": 45.53,
+    "startFrame": 1352,
+    "endFrame": 1366,
+    "sceneIndex": 6
+  },
+  {
+    "word": "وتكوشي",
+    "start": 45.55,
+    "end": 45.932,
+    "startFrame": 1367,
+    "endFrame": 1378,
+    "sceneIndex": 6
+  },
+  {
+    "word": "Block",
+    "start": 45.973,
+    "end": 46.303,
+    "startFrame": 1379,
+    "endFrame": 1389,
+    "sceneIndex": 6
+  },
+  {
+    "word": "Room",
+    "start": 46.55,
+    "end": 46.684,
+    "startFrame": 1397,
+    "endFrame": 1401,
+    "sceneIndex": 6
+  },
+  {
+    "word": "باش",
+    "start": 46.736,
+    "end": 46.87,
+    "startFrame": 1402,
+    "endFrame": 1406,
+    "sceneIndex": 6
+  },
+  {
+    "word": "ما",
+    "start": 46.89,
+    "end": 46.962,
+    "startFrame": 1407,
+    "endFrame": 1409,
+    "sceneIndex": 6
+  },
+  {
+    "word": "تتكراش،",
+    "start": 47.014,
+    "end": 47.478,
+    "startFrame": 1410,
+    "endFrame": 1424,
+    "sceneIndex": 6
+  },
+  {
+    "word": "وكي",
+    "start": 47.653,
+    "end": 47.838,
+    "startFrame": 1430,
+    "endFrame": 1435,
+    "sceneIndex": 6
+  },
+  {
+    "word": "تتصلّح",
+    "start": 47.89,
+    "end": 48.23,
+    "startFrame": 1437,
+    "endFrame": 1447,
+    "sceneIndex": 6
+  },
+  {
+    "word": "ترجع",
+    "start": 48.282,
+    "end": 48.519,
+    "startFrame": 1448,
+    "endFrame": 1456,
+    "sceneIndex": 6
+  },
+  {
+    "word": "ديسبونيبل",
+    "start": 48.56,
+    "end": 48.982,
+    "startFrame": 1457,
+    "endFrame": 1469,
+    "sceneIndex": 6
+  },
+  {
+    "word": "طول.",
+    "start": 49.065,
+    "end": 49.24,
+    "startFrame": 1472,
+    "endFrame": 1477,
+    "sceneIndex": 6
+  },
+  {
+    "word": "النتيجة؟",
+    "start": 49.33,
+    "end": 49.913,
+    "startFrame": 1480,
+    "endFrame": 1497,
+    "sceneIndex": 7
+  },
+  {
+    "word": "الأوتيل",
+    "start": 49.913,
+    "end": 50.496,
+    "startFrame": 1497,
+    "endFrame": 1515,
+    "sceneIndex": 7
+  },
+  {
+    "word": "متاعك",
+    "start": 50.496,
+    "end": 50.912,
+    "startFrame": 1515,
+    "endFrame": 1527,
+    "sceneIndex": 7
+  },
+  {
+    "word": "الكلّ",
+    "start": 50.912,
+    "end": 51.329,
+    "startFrame": 1527,
+    "endFrame": 1540,
+    "sceneIndex": 7
+  },
+  {
+    "word": "مكونترولي",
+    "start": 51.329,
+    "end": 52.078,
+    "startFrame": 1540,
+    "endFrame": 1562,
+    "sceneIndex": 7
+  },
+  {
+    "word": "في",
+    "start": 52.078,
+    "end": 52.244,
+    "startFrame": 1562,
+    "endFrame": 1567,
+    "sceneIndex": 7
+  },
+  {
+    "word": "بلاصة",
+    "start": 52.244,
+    "end": 52.661,
+    "startFrame": 1567,
+    "endFrame": 1580,
+    "sceneIndex": 7
+  },
+  {
+    "word": "وحدة:",
+    "start": 52.661,
+    "end": 52.994,
+    "startFrame": 1580,
+    "endFrame": 1590,
+    "sceneIndex": 7
+  },
+  {
+    "word": "زيرو",
+    "start": 52.994,
+    "end": 53.327,
+    "startFrame": 1590,
+    "endFrame": 1600,
+    "sceneIndex": 7
+  },
+  {
+    "word": "دوبل",
+    "start": 53.327,
+    "end": 53.66,
+    "startFrame": 1600,
+    "endFrame": 1610,
+    "sceneIndex": 7
+  },
+  {
+    "word": "بوكينج،",
+    "start": 53.66,
+    "end": 54.243,
+    "startFrame": 1610,
+    "endFrame": 1627,
+    "sceneIndex": 7
+  },
+  {
+    "word": "حسابات",
+    "start": 54.243,
+    "end": 54.743,
+    "startFrame": 1627,
+    "endFrame": 1642,
+    "sceneIndex": 7
+  },
+  {
+    "word": "بالـTND",
+    "start": 54.743,
+    "end": 55.326,
+    "startFrame": 1642,
+    "endFrame": 1660,
+    "sceneIndex": 7
+  },
+  {
+    "word": "مضبوطة،",
+    "start": 55.326,
+    "end": 55.908,
+    "startFrame": 1660,
+    "endFrame": 1677,
+    "sceneIndex": 7
+  },
+  {
+    "word": "وخدمة",
+    "start": 55.908,
+    "end": 56.325,
+    "startFrame": 1677,
+    "endFrame": 1690,
+    "sceneIndex": 7
+  },
+  {
+    "word": "منظمة.",
+    "start": 56.325,
+    "end": 56.741,
+    "startFrame": 1690,
+    "endFrame": 1702,
+    "sceneIndex": 7
+  },
+  {
+    "word": "ابدا",
+    "start": 56.741,
+    "end": 57.074,
+    "startFrame": 1702,
+    "endFrame": 1712,
+    "sceneIndex": 7
+  },
+  {
+    "word": "بـHotelFlow",
+    "start": 57.074,
+    "end": 57.99,
+    "startFrame": 1712,
+    "endFrame": 1740,
+    "sceneIndex": 7
+  },
+  {
+    "word": "توا!",
+    "start": 57.99,
+    "end": 58.24,
+    "startFrame": 1740,
+    "endFrame": 1747,
+    "sceneIndex": 7
+  }
+]

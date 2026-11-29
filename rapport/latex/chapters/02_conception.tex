@@ -1,0 +1,38 @@
+% ============================================================================
+% Chapitre 2 : Conception globale du système
+% ============================================================================
+
+\chapter{Conception globale du système}
+
+\section{Introduction et matrice des acteurs}
+
+Ce deuxième chapitre identifie les acteurs du système \textbf{HotelFlow}, l'architecture de contrôle d'accès sous Odoo 19, les besoins fonctionnels et non fonctionnels, le découpage en trois pôles métiers et la vue globale des cas d'utilisation. Quatre acteurs opérationnels exploitent la plateforme à travers deux groupes hiérarchiques définis dans \texttt{hotel\_security.xml} et \texttt{ir.model.access.csv} :
+\begin{itemize}
+  \item \textbf{Réceptionniste} (\texttt{group\_hotel\_user}) : consulte les chambres (lecture seule), gère clients et réservations, exécute \textit{Confirm / Check-In / Check-Out / Cancel}, exploite le Dashboard et le \textit{Tape Chart}, sans droit de suppression.
+  \item \textbf{Gérant d'hôtel} (\texttt{group\_hotel\_manager}) : hérite des droits du réceptionniste et détient le contrôle complet (CRUD dont suppression protégée) sur les chambres, tarifs TND et analyses.
+  \item \textbf{Agent Housekeeping} \& \textbf{Technicien Maintenance} (profil \texttt{group\_hotel\_user}) : exécutent respectivement les ordres de nettoyage (\texttt{HK/}) et les tickets techniques (\texttt{MT/}).
+\end{itemize}
+
+La \textbf{Figure~\ref{fig:rbac}} schématise cet héritage des groupes de sécurité et la matrice des permissions appliquée à chaque modèle.
+
+\pumlfigure{diagrams/fig_02_rbac}{Architecture de contrôle d'accès par rôles (RBAC) sous Odoo 19}{fig:rbac}
+
+\section{Besoins fonctionnels et non fonctionnels}
+
+Plutôt que de multiplier les inventaires tabulaires, les attentes métier se résument selon deux axes :
+\begin{itemize}
+  \item \textbf{Besoins fonctionnels} : gestion complète du parc de chambres et clients en TND ; création et transition sécurisée des séjours sans chevauchement ni altération des tarifs historiques ; pilotage par tableau de bord KPI et planning matriciel \textit{Tape Chart} (clic cellule, panneau latéral et glisser-déposer) ; automatisation des ordres \textit{Housekeeping} au départ et blocage commercial par tickets \textit{Maintenance}.
+  \item \textbf{Besoins non fonctionnels} : disponibilité continue en navigateur web ; agrégation rapide via \texttt{\_read\_group} ; sécurité RBAC stricte et traçabilité par \textit{Chatter} (\texttt{mail.thread}) ; fiabilité transactionnelle (\texttt{SELECT ... FOR UPDATE}, contraintes SQL \texttt{\_room\_number\_uniq}, \texttt{\_capacity\_positive}, \texttt{\_price\_non\_negative}, \texttt{\_cost\_non\_negative}) ; ergonomie épurée adaptée à \textit{Conglmen Hotel} en TND (3 décimales).
+\end{itemize}
+
+\section{Cartographie fonctionnelle de HotelFlow}
+
+Pour rendre l'organisation du système immédiatement lisible sans multiplier les tableaux, la \textbf{Figure~\ref{fig:functional_pillars}} structure les fonctionnalités de \texttt{hotel\_flow} autour de trois pôles complémentaires : le \textbf{Pôle 1 (Référentiel Chambres \& Clients)}, le \textbf{Pôle 2 (Réservations anti-conflits \& Dashboard KPI)} et le \textbf{Pôle 3 (Planning Tape Chart OWL 2, Housekeeping \& Maintenance)}.
+
+\pumlfigure{diagrams/fig_03b_functional_pillars}{Architecture fonctionnelle de HotelFlow en trois pôles métiers}{fig:functional_pillars}
+
+\section{Diagramme de cas d'utilisation général et conclusion}
+
+La \textbf{Figure~\ref{fig:uc_general}} offre une vue panoramique des interactions entre acteurs et fonctionnalités du module \texttt{hotel\_flow}. On y distingue nettement la délégation d'exécution vers l'étage (\textit{Check-Out $\rightarrow$ Housekeeping}) et la technique (\textit{Ticket bloquant $\rightarrow$ Maintenance}), tout en conservant le contrôle central au front-desk. Le \textbf{Chapitre 3} détaille à présent l'architecture technique mise en œuvre.
+
+\pumlfigure{diagrams/fig_03_use_case_general}{Diagramme de cas d'utilisation général du système HotelFlow}{fig:uc_general}

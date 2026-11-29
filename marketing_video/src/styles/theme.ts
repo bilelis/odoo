@@ -1,0 +1,15 @@
+export const THEME = {
+  bgDark: '#050814',
+  bgDeep: '#091124',
+  navy: '#0A3668',
+  royal: '#1D4ED8',
+  sky: '#38BDF8',
+  cyan: '#00F2FE',
+  emerald: '#10B981',
+  gold: '#FFD700',
+  danger: '#F43F5E',
+  amber: '#F59E0B',
+  white: '#FFFFFF',
+  muted: '#94A3B8',
+  cardBg: 'rgba(10, 17, 36, 0.88)',
+};

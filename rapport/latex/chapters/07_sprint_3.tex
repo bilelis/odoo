@@ -1,0 +1,69 @@
+% ============================================================================
+% Chapitre 7 : Sprint 3 — Tape Chart OWL 2, Housekeeping et Maintenance
+% ============================================================================
+
+\chapter[Pôle 3 : Tape Chart, Housekeeping \& Maintenance]{Pôle 3 : Tape Chart OWL 2, Housekeeping \& Maintenance}
+
+\section{Périmètre opérationnel temps réel}
+
+Ce dernier pôle parachève l'ERP hôtelier en reliant le planning matriciel interactif \textbf{Tape Chart} sous \textbf{OWL 2} (\texttt{HotelTapeChart}) aux processus opérationnels d'étage et d'entretien technique :
+\begin{itemize}
+  \item \textbf{Planning Tape Chart OWL 2} : matrice chronologique réglable (\texttt{7}, \texttt{14} ou \texttt{21} jours) à barres décalées à la demi-journée (\texttt{0.35}), réservation directe par clic sur cellule libre, panneau latéral d'actions (\textit{drawer}) et déplacement par glisser-déposer contrôlé.
+  \item \textbf{Housekeeping (\texttt{hotel.housekeeping})} : génération automatique d'un ordre \texttt{HK/} dès le \textit{Check-Out}, workflow \textit{To Clean $\rightarrow$ Cleaning $\rightarrow$ Clean/Inspected} et blocage du prochain \textit{Check-In} tant que la chambre reste sale.
+  \item \textbf{Maintenance (\texttt{hotel.maintenance})} : déclaration de pannes typées (\texttt{MT/}) avec estimation du coût en TND ($\ge 0$), immobilisation automatique de la chambre si \texttt{block\_room=True} (refusée si occupée) et remise en service à la résolution.
+\end{itemize}
+
+\section{Cas d'utilisation, synchronisation et séquences}
+
+La \textbf{Figure~\ref{fig:uc_sprint3}} récapitule les interactions du \textit{Réceptionniste}, de l'\textit{Agent Housekeeping} et du \textit{Technicien Maintenance}. Pour visualiser immédiatement comment les trois services restent cohérents, la \textbf{Figure~\ref{fig:act_ops_sync}} modélise la boucle de synchronisation reliant \textit{Check-Out}, ménage, pannes techniques et réautorisation du \textit{Check-In}.
+
+\pumlfigure{diagrams/fig_25_uc_sprint3}{Diagramme de cas d'utilisation détaillé — Planning, HK \& Maintenance}{fig:uc_sprint3}
+\pumlfigure{diagrams/fig_26_act_ops_sync}{Synchronisation Front-Office, Housekeeping et Maintenance}{fig:act_ops_sync}
+
+Les séquences d'exécution de ces trois processus sont détaillées ci-dessous :
+\begin{itemize}
+  \item \textbf{Tape Chart OWL 2 (\textbf{Figure~\ref{fig:seq_tape_chart}})} : extraction JSON via \texttt{get\_tape\_chart\_data()}, placement à la demi-journée et glisser-déposer contrôlé (\texttt{move\_or\_resize\_reservation}) déclenchant le verrou \texttt{FOR UPDATE}.
+  \item \textbf{Housekeeping (\textbf{Figure~\ref{fig:seq_hk}})} : progression de l'ordre \textit{Pending $\rightarrow$ Cleaning $\rightarrow$ Done/Inspected}, mettant à jour \texttt{housekeeping\_state} uniquement lorsqu'aucune autre tâche ouverte n'est en attente.
+  \item \textbf{Maintenance (\textbf{Figure~\ref{fig:seq_mt}})} : passage immédiat en statut \textit{Maintenance} si \texttt{block\_room=True} (refusé si chambre \textit{Occupied}) puis rétablissement en \textit{Available} après \texttt{action\_resolve()} si aucun autre ticket bloquant ne subsiste.
+\end{itemize}
+
+\pumlfigure{diagrams/fig_27_seq_tape_chart}{Diagramme de séquence — Tape Chart OWL 2 et Drag-and-Drop}{fig:seq_tape_chart}
+\pumlfigure{diagrams/fig_28_seq_housekeeping}{Diagramme de séquence — Cycle de nettoyage (Housekeeping)}{fig:seq_hk}
+\pumlfigure{diagrams/fig_29_seq_maintenance}{Diagramme de séquence — Maintenance et blocage automatique}{fig:seq_mt}
+
+\section{Architecture objet et modèle physique complets}
+
+La \textbf{Figure~\ref{fig:class_full}} rassemble les six classes abouties du module \texttt{hotel\_flow}. Au niveau relationnel final (\textbf{Figure~\ref{fig:mpd_full}}), les classes \texttt{HotelHousekeeping} et \texttt{HotelMaintenance} se traduisent par les tables \texttt{hotel\_housekeeping} et \texttt{hotel\_maintenance} liées par clés étrangères en cascade à \texttt{hotel\_room} (et \texttt{SET NULL} vers \texttt{hotel\_reservation}), tandis que les relations $N\text{–}N$ du tableau de bord s'appuient sur leurs tables de jonction \texttt{\_rel}.
+
+\pumlfigure{diagrams/fig_30_class_full}{Diagramme de classes complet de la solution HotelFlow}{fig:class_full}
+\pumlfigure{diagrams/fig_31_mpd_full}{Modèle Physique de Données (MPD) complet sous PostgreSQL 17}{fig:mpd_full}
+
+\section{Réalisation et captures opérationnelles}
+
+La \textbf{Figure~\ref{fig:cap_tape_chart}} montre le \textit{Room Tape Chart} sur 14 jours : en-tête à 7 métriques live (\texttt{60\% OCCUPANCY}, \texttt{2 AVAILABLE}, \texttt{3 OCCUPIED}, \texttt{2 ARRIVALS TODAY}, \texttt{1 DEPARTURES}, \texttt{1 TO CLEAN}, \texttt{1 MAINTENANCE}), recherche/filtres, badges propreté et barres décalées.
+\begin{itemize}
+  \item \textbf{Objectifs du graphique / planning} : centraliser la vue chronologique multi-chambres avec création en un clic sur cellule vide et déplacement rapide par glisser-déposer.
+  \item \textbf{Avantages du graphique / planning} : le décalage demi-journée évite toute collision visuelle lors des rotations le jour même et le panneau latéral permet d'agir sur le séjour sans quitter l'écran.
+\end{itemize}
+
+\screenfigure{../captures/02_tape_chart.png}{Réalisation — Planning visuel interactif Tape Chart sous OWL 2}{fig:cap_tape_chart}
+
+La \textbf{Figure~\ref{fig:cap_hk_mt}} réunit les vues Kanban \textit{Housekeeping} (\texttt{HK/2026/0001}) et \textit{Maintenance} (\texttt{MT/2026/0001} à \texttt{280.000 DT} et \texttt{MT/2026/0002} à \texttt{45.000 DT}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth,height=0.25\textheight,keepaspectratio]{../captures/06_housekeeping.png}\\[0.15cm]
+  \includegraphics[width=0.84\textwidth,height=0.25\textheight,keepaspectratio]{../captures/07_maintenance.png}
+  \caption{Réalisation — Vues Kanban Housekeeping (haut) et Maintenance (bas)}
+  \label{fig:cap_hk_mt}
+\end{figure}
+
+\section{Validation automatisée globale}
+
+La suite complète de tests d'intégration \texttt{tests/test\_hotel\_flow.py} (\texttt{TransactionCase}) a été exécutée sur la base \texttt{hotel} sous Odoo 19 Community : les \textbf{7 méthodes de test} (\texttt{test\_01} à \texttt{test\_07}, totalisant \textbf{45 assertions} exécutées en \texttt{0.76 s} pour \texttt{404 queries}) ont réussi avec \textbf{\texttt{0 failed, 0 error(s)}}.
+
+La \textbf{Figure~\ref{fig:chart_ops_validation}} synthétise visuellement cette couverture fonctionnelle (des contraintes SQL initiales jusqu'au glisser-déposer OWL 2 et au blocage Maintenance) en regard de l'état instantané réel du parc hôtelier observé sur les interfaces (\textbf{60\,\%} d'occupation vendable avec 3 chambres occupées sur 5 disponibles hors maintenance).
+
+\pumlfigure{diagrams/fig_chart_ops_validation}{Exploitation temps réel (capture Conglmen Hotel) et validation automatisée}{fig:chart_ops_validation}
+
+L'ensemble de la chaîne logicielle et des interfaces web en TND étant validé, la conclusion générale dresse le bilan d'ensemble de la solution.

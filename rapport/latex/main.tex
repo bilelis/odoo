@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Polices & Langue
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.86]
+\usepackage[french]{babel}
+
+% Mise en page ISAAS : marges 2,5 cm, interligne 1,5, prête à imprimer
+\usepackage[margin=2.5cm, headheight=25pt, headsep=10pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+% Couleurs académiques Université de Sfax / ISAAS (Bleu marine & Bleu royal)
+\usepackage{xcolor}
+\definecolor{isaasnavy}{RGB}{10, 54, 104}
+\definecolor{isaasblue}{RGB}{29, 78, 216}
+\definecolor{isaastint}{RGB}{239, 246, 255}
+\definecolor{isaasborder}{RGB}{191, 219, 254}
+
+% Graphiques, tableaux, mathématiques, TikZ & légendes
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage[labelsep=colon,font=small,skip=4pt]{caption}
+\DeclareCaptionFont{isaasnavy}{\color{isaasnavy}}
+\captionsetup{labelfont={bf,isaasnavy},textfont={it}}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=isaasnavy,urlcolor=isaasblue,citecolor=isaasnavy,bookmarks=true]{hyperref}
+
+% Métadonnées PDF prêtes pour impression
+\hypersetup{
+  pdftitle={HotelFlow — Gestion des réservations et opérations hôtelières sous Odoo 19 Community (Conglmen Hotel)},
+  pdfauthor={Bilel Ayari, Maissa Askri},
+  pdfsubject={Projet de Fin d'Année — ISAAS Sfax}
+}
+
+% Numérotation continue Figures & Tableaux
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
+\AtBeginDocument{%
+  \renewcommand{\figurename}{Figure}%
+  \renewcommand{\tablename}{Tableau}%
+  \renewcommand{\chaptername}{Chapitre}%
+  \renewcommand{\listfigurename}{Liste des figures}%
+  \renewcommand{\listtablename}{Liste des tableaux}%
+}
+
+% Hiérarchie ISAAS : I., II. ; 1., 2. ; 1.1.
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+% Sommaire propre limité aux chapitres et sections principales (tient sur 1 page)
+\setcounter{tocdepth}{1}
+
+% Titres bleus élégants & compacts (zéro espace superflu)
+\titleformat{\chapter}[display]
+  {\normalfont\large\bfseries\color{isaasnavy}}
+  {\colorbox{isaastint}{\hspace{4pt}\chaptername\ \thechapter\hspace{4pt}}}
+  {4pt}
+  {\Large\bfseries\color{isaasnavy}}[\vspace{2pt}{\color{isaasnavy}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{-20pt}{10pt}
+
+\titleformat{\section}{\normalfont\large\bfseries\color{isaasnavy}}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{isaasblue}}{\thesubsection.}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+% En-têtes & pieds de page ISAAS en bleu marine via styles explicites
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[L]{\small\color{isaasnavy} ISAAS Sfax}%
+  \fancyfoot[R]{\small\color{isaasnavy} Page \thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.6pt}%
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{isaasnavy}\leaders\hrule height \footrulewidth\hfill}}%
+}
+
+\fancypagestyle{isaasbody}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\itshape\color{isaasnavy} \leftmark}%
+  \fancyhead[R]{\footnotesize\color{isaasblue} Conglmen Hotel — HotelFlow}%
+  \fancyfoot[L]{\small\color{isaasnavy} ISAAS Sfax}%
+  \fancyfoot[R]{\small\color{isaasnavy} Page \thepage}%
+  \renewcommand{\headrulewidth}{0.6pt}%
+  \renewcommand{\footrulewidth}{0.6pt}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{isaasnavy}\leaders\hrule height \headrulewidth\hfill}}%
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{isaasnavy}\leaders\hrule height \footrulewidth\hfill}}%
+}
+
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter\ : #1}{}}
+\pagestyle{isaasbody}
+
+% Listings pour extrait de code en Annexe
+\definecolor{codebg}{RGB}{248,250,252}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{isaasborder},
+  keywordstyle=\color{isaasblue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  breaklines=true,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ç}{{\c{c}}}1 {→}{{$\rightarrow$}}1
+}
+
+% Placement fluide [htbp] évitant les grands blancs en bas de page
+\newcommand{\pumlfigure}[3]{%
+  \begin{figure}[htbp]%
+    \centering%
+    \includegraphics[width=0.92\textwidth,height=0.33\textheight,keepaspectratio]{#1.png}%
+    \caption{#2}%
+    \label{#3}%
+  \end{figure}%
+}
+
+\newcommand{\screenfigure}[3]{%
+  \begin{figure}[htbp]%
+    \centering%
+    \includegraphics[width=0.92\textwidth,height=0.33\textheight,keepaspectratio]{#1}%
+    \caption{#2}%
+    \label{#3}%
+  \end{figure}%
+}
+
+\newcommand{\thblue}[1]{\textcolor{isaasnavy}{\textbf{#1}}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlength{\intextsep}{6pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\floatsep}{6pt}
+\emergencystretch=3em
+\tolerance=2000
+\hbadness=2000
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+
+\input{chapters/00_frontmatter}
+
+\pagenumbering{arabic}
+\input{chapters/01_etude_preliminaire}
+\input{chapters/02_conception}
+\input{chapters/03_etude_technique}
+\input{chapters/04_analyse_donnees}
+\input{chapters/05_sprint_1}
+\input{chapters/06_sprint_2}
+\input{chapters/07_sprint_3}
+\input{chapters/08_conclusion_annexes}
+
+\end{document}

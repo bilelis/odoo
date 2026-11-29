@@ -1,0 +1,98 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+skinparam linetype ortho
+entity "res_currency" as curr {
+  * **id** : INTEGER <<PK>>
+  --
+  name : VARCHAR (TND)
+  symbol : VARCHAR (DT)
+  decimal_places : INTEGER (3)
+}
+entity "hotel_room" as room {
+  * **id** : INTEGER <<PK>>
+  --
+  * room_number : VARCHAR <<UNIQUE, IDX>>
+  * room_type : VARCHAR
+  * capacity : INTEGER <<CHECK > 0>>
+  * price_per_night : NUMERIC <<CHECK >= 0>>
+  * status : VARCHAR <<IDX>>
+  * housekeeping_state : VARCHAR <<IDX>>
+  * company_id : INTEGER <<FK>>
+  currency_id : INTEGER <<FK>>
+}
+entity "hotel_guest" as guest {
+  * **id** : INTEGER <<PK>>
+  --
+  * name : VARCHAR <<IDX>>
+  email : VARCHAR
+  phone : VARCHAR
+  identity_number : VARCHAR <<IDX>>
+  * company_id : INTEGER <<FK>>
+  currency_id : INTEGER <<FK>>
+}
+curr ||--o{ room
+curr ||--o{ guest
+@enduml

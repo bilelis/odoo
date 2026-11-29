@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sample Rooms (TND) -->
+        <record id="room_101" model="hotel.room">
+            <field name="room_number">101</field>
+            <field name="room_type">single</field>
+            <field name="capacity">1</field>
+            <field name="price_per_night">140.0</field>
+            <field name="status">available</field>
+        </record>
+        <record id="room_102" model="hotel.room">
+            <field name="room_number">102</field>
+            <field name="room_type">single</field>
+            <field name="capacity">1</field>
+            <field name="price_per_night">160.0</field>
+            <field name="status">available</field>
+        </record>
+        <record id="room_201" model="hotel.room">
+            <field name="room_number">201</field>
+            <field name="room_type">double</field>
+            <field name="capacity">2</field>
+            <field name="price_per_night">220.0</field>
+            <field name="status">available</field>
+        </record>
+        <record id="room_202" model="hotel.room">
+            <field name="room_number">202</field>
+            <field name="room_type">double</field>
+            <field name="capacity">2</field>
+            <field name="price_per_night">240.0</field>
+            <field name="status">available</field>
+        </record>
+        <record id="room_301" model="hotel.room">
+            <field name="room_number">301</field>
+            <field name="room_type">suite</field>
+            <field name="capacity">4</field>
+            <field name="price_per_night">420.0</field>
+            <field name="status">available</field>
+        </record>
+        <record id="room_302" model="hotel.room">
+            <field name="room_number">302</field>
+            <field name="room_type">suite</field>
+            <field name="capacity">4</field>
+            <field name="price_per_night">460.0</field>
+            <field name="status">maintenance</field>
+        </record>
+
+        <!-- Sample Guests -->
+        <record id="guest_amira" model="hotel.guest">
+            <field name="name">Amira Mansouri</field>
+            <field name="email">amira.mansouri@example.com</field>
+            <field name="phone">+216 22 345 678</field>
+            <field name="identity_number">CIN-09448210</field>
+        </record>
+        <record id="guest_daniel" model="hotel.guest">
+            <field name="name">Daniel Brooks</field>
+            <field name="email">d.brooks@example.com</field>
+            <field name="phone">+1 415 555 0142</field>
+            <field name="identity_number">P-8891204</field>
+        </record>
+        <record id="guest_youssef" model="hotel.guest">
+            <field name="name">Youssef Ben Amor</field>
+            <field name="email">youssef.benamor@example.com</field>
+            <field name="phone">+216 55 908 712</field>
+            <field name="identity_number">CIN-08774192</field>
+        </record>
+        <record id="guest_elena" model="hotel.guest">
+            <field name="name">Elena Petrova</field>
+            <field name="email">elena.petrova@example.com</field>
+            <field name="phone">+49 170 5550198</field>
+            <field name="identity_number">EU-552901</field>
+        </record>
+        <record id="guest_karim" model="hotel.guest">
+            <field name="name">Karim Trabelsi</field>
+            <field name="email">karim.trabelsi@example.com</field>
+            <field name="phone">+216 98 124 578</field>
+            <field name="identity_number">CIN-07331904</field>
+        </record>
+
+        <!-- Sample Reservations -->
+        <!-- 1. Checked In (checking out today) -->
+        <record id="res_sample_1" model="hotel.reservation">
+            <field name="guest_id" ref="guest_amira"/>
+            <field name="room_id" ref="room_201"/>
+            <field name="check_in_date" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="number_of_guests">2</field>
+        </record>
+        <function model="hotel.reservation" name="action_confirm" eval="[[ref('res_sample_1')]]"/>
+        <function model="hotel.reservation" name="action_check_in" eval="[[ref('res_sample_1')]]"/>
+
+        <!-- 2. Checked In (staying +2 days) -->
+        <record id="res_sample_2" model="hotel.reservation">
+            <field name="guest_id" ref="guest_daniel"/>
+            <field name="room_id" ref="room_301"/>
+            <field name="check_in_date" eval="(DateTime.today() - timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(DateTime.today() + timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="number_of_guests">3</field>
+        </record>
+        <function model="hotel.reservation" name="action_confirm" eval="[[ref('res_sample_2')]]"/>
+        <function model="hotel.reservation" name="action_check_in" eval="[[ref('res_sample_2')]]"/>
+
+        <!-- 3. Confirmed (arriving today) -->
+        <record id="res_sample_3" model="hotel.reservation">
+            <field name="guest_id" ref="guest_youssef"/>
+            <field name="room_id" ref="room_101"/>
+            <field name="check_in_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(DateTime.today() + timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="number_of_guests">1</field>
+        </record>
+        <function model="hotel.reservation" name="action_confirm" eval="[[ref('res_sample_3')]]"/>
+
+        <!-- 4. Pending (upcoming stay) -->
+        <record id="res_sample_4" model="hotel.reservation">
+            <field name="guest_id" ref="guest_elena"/>
+            <field name="room_id" ref="room_202"/>
+            <field name="check_in_date" eval="(DateTime.today() + timedelta(days=4)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(DateTime.today() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="number_of_guests">2</field>
+        </record>
+
+        <!-- 5. Completed (past stay) -->
+        <record id="res_sample_5" model="hotel.reservation">
+            <field name="guest_id" ref="guest_karim"/>
+            <field name="room_id" ref="room_102"/>
+            <field name="check_in_date" eval="(DateTime.today() - timedelta(days=6)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(DateTime.today() - timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="number_of_guests">1</field>
+        </record>
+        <function model="hotel.reservation" name="action_confirm" eval="[[ref('res_sample_5')]]"/>
+        <function model="hotel.reservation" name="action_check_in" eval="[[ref('res_sample_5')]]"/>
+        <function model="hotel.reservation" name="action_check_out" eval="[[ref('res_sample_5')]]"/>
+
+        <!-- 6. Cancelled (future booking cancelled) -->
+        <record id="res_sample_6" model="hotel.reservation">
+            <field name="guest_id" ref="guest_karim"/>
+            <field name="room_id" ref="room_102"/>
+            <field name="check_in_date" eval="(DateTime.today() + timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(DateTime.today() + timedelta(days=8)).strftime('%Y-%m-%d')"/>
+            <field name="number_of_guests">1</field>
+        </record>
+        <function model="hotel.reservation" name="action_cancel" eval="[[ref('res_sample_6')]]"/>
+
+        <!-- Sample Housekeeping & Maintenance -->
+        <record id="hk_sample_2" model="hotel.housekeeping">
+            <field name="room_id" ref="room_202"/>
+            <field name="task_type">deep_clean</field>
+            <field name="priority">1</field>
+            <field name="notes">Prepare double suite with fresh linens and welcome tray before next arrival.</field>
+        </record>
+
+        <record id="mt_sample_1" model="hotel.maintenance">
+            <field name="title">AC Compressor &amp; Thermostat Service</field>
+            <field name="room_id" ref="room_302"/>
+            <field name="category">hvac</field>
+            <field name="priority">2</field>
+            <field name="block_room" eval="True"/>
+            <field name="estimated_cost">280.0</field>
+            <field name="description">HVAC cooling calibration and thermostat replacement before opening Suite 302.</field>
+        </record>
+        <function model="hotel.maintenance" name="action_start_repair" eval="[[ref('mt_sample_1')]]"/>
+
+        <record id="mt_sample_2" model="hotel.maintenance">
+            <field name="title">Smart Lock Battery Replacement</field>
+            <field name="room_id" ref="room_201"/>
+            <field name="category">electrical</field>
+            <field name="priority">0</field>
+            <field name="block_room" eval="False"/>
+            <field name="estimated_cost">45.0</field>
+            <field name="description">Routine keycard door lock battery replacement completed.</field>
+        </record>
+        <function model="hotel.maintenance" name="action_resolve" eval="[[ref('mt_sample_2')]]"/>
+    </data>
+</odoo>

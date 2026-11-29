@@ -1,0 +1,50 @@
+% ============================================================================
+% Chapitre 1 : Étude préliminaire
+% ============================================================================
+
+\chapter{Étude préliminaire}
+
+\section{Introduction et cadre du projet}
+
+Ce projet académique, réalisé dans le cadre de la matière Odoo comme simulation préparatoire au Projet de Fin d'Études (PFE), s'appuie sur le cas d'étude réaliste \textbf{Conglmen Hotel}, établissement opérant exclusivement en \textbf{dinars tunisiens (TND / DT)} avec trois catégories d'hébergement (\textit{Single}, \textit{Double}, \textit{Suite}). Son fonctionnement implique la réception, la direction, les agents d'étage (\textit{Housekeeping}) et les techniciens de maintenance.
+
+\section{Problématique et objectifs}
+
+Une gestion hôtelière reposant sur des tableurs ou registres isolés expose l'établissement à quatre écueils majeurs : risque de double réservation par absence de verrouillage, erreurs de calcul manuel des nuitées et altération des prix lors des changements tarifaires, manque de visibilité temps réel sur les arrivées/départs du jour, et rupture de communication entre accueil, ménage et pannes techniques.
+
+\begin{tcolorbox}[colback=isaastint,colframe=isaasnavy,leftrule=3pt,rightrule=0.4pt,toprule=0.4pt,bottomrule=0.4pt,arc=2pt]
+\textbf{\color{isaasnavy}Problématique centrale :} Comment concevoir et intégrer au sein d'un ERP modulaire une solution unifiée permettant de sécuriser les réservations sans chevauchement, d'automatiser la tarification TND et de synchroniser front-office, housekeeping et maintenance ?
+\end{tcolorbox}
+
+Pour y répondre, \textbf{HotelFlow} vise à : (1) centraliser chambres et clients ; (2) verrouiller transactionnellement les plages de séjour tout en figeant le tarif conclu ; (3) automatiser le cycle de séjour, le ménage au \textit{Check-Out} et le blocage en maintenance ; (4) offrir un tableau de bord KPI et un planning visuel \textit{Tape Chart} sous OWL 2.
+
+\section{Étude comparative et solution proposée}
+
+Le \textbf{Tableau~\ref{tab:comparatif}} confronte les principales approches existantes et justifie le développement d'un module natif \textbf{Odoo 19 Community} (\texttt{hotel\_flow}).
+
+\begin{table}[htbp]
+\centering
+\caption{Étude comparative des solutions existantes}
+\label{tab:comparatif}
+\footnotesize
+\singlespacing
+\begin{tabularx}{\textwidth}{|p{4.3cm}|X|X|X|X|}
+\hline
+\thblue{Critère} & \thblue{Manuel / Excel} & \thblue{Cloudbeds} & \thblue{Mews} & \thblue{Odoo 19 nu} \\ \hline
+Anti-chevauchement atomique & Absent & Oui & Oui & Non natif \\ \hline
+Tape Chart interactif & Statique & Oui & Oui & Absent \\ \hline
+Sync. Check-Out $\rightarrow$ HK / Maint. & Aucune & Partielle & Oui & Absente \\ \hline
+Personnalisation code \& PostgreSQL & Nulle & Fermée & Fermée & Totale (Open Source) \\ \hline
+Coût de licence & Faible & Abonnement & Abonnement & Gratuit (LGPL-3) \\ \hline
+\end{tabularx}
+\end{table}
+
+Face aux coûts récurrents et à la fermeture des PMS SaaS commerciaux, et à l'absence de logique hôtelière dans Odoo 19 standard, \textbf{HotelFlow} exploite le socle ERP open source d'Odoo en l'enrichissant des concepts métiers essentiels : \textbf{PMS} centralisé, planning matriciel \textbf{Tape Chart} à décalage demi-journée, \textbf{gel tarifaire} par réservation, et séparation entre occupation commerciale et propreté (\textit{Housekeeping}) ou immobilisation (\textit{Maintenance}).
+
+\section{Parcours métier et architecture logicielle}
+
+La \textbf{Figure~\ref{fig:workflow_conglmen}} illustre de bout en bout le parcours opérationnel d'un séjour à \textbf{Conglmen Hotel} sous \textbf{HotelFlow}, depuis la configuration du catalogue de chambres jusqu'à la remise en état post-départ.
+
+\pumlfigure{diagrams/fig_01_workflow_conglmen}{Parcours opérationnel d'un séjour à Conglmen Hotel sous HotelFlow}{fig:workflow_conglmen}
+
+Sur le plan architectural, la solution suit le patron \textbf{MVC / MVT d'Odoo 19} complété côté navigateur par le framework réactif \textbf{OWL 2}, modélisé en \textbf{UML} (cas d'utilisation, séquences, états, activité et classes). Le \textbf{Chapitre 2} formalise maintenant les acteurs, droits d'accès et besoins détaillés.

@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DashboardPage</class>
+ <widget class="QWidget" name="DashboardPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>940</width>
+    <height>660</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="dashboardMainLayout">
+   <property name="spacing">
+    <number>18</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>20</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>24</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="dashboardToolbar">
+     <item>
+      <widget class="QLabel" name="lblDashboardSubtitle">
+       <property name="text">
+        <string>Conglmen Hotel — Front-desk overview (live SQLite metrics)</string>
+       </property>
+       <property name="role" stdset="0">
+        <string>muted</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="dashboardToolbarSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnRefreshDashboard">
+       <property name="text">
+        <string>Refresh</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QGridLayout" name="kpiGridLayout">
+     <property name="horizontalSpacing">
+      <number>16</number>
+     </property>
+     <property name="verticalSpacing">
+      <number>16</number>
+     </property>
+     <item row="0" column="0">
+      <widget class="QFrame" name="cardTotalRooms">
+       <property name="card" stdset="0">
+        <string>kpi</string>
+       </property>
+       <layout class="QVBoxLayout" name="layoutTotalRooms">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblTitleTotalRooms">
+          <property name="text">
+           <string>Total Rooms</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiTitle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblTotalRooms">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiValue</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblHintTotalRooms">
+          <property name="text">
+           <string>Hotel room inventory</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>muted</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QFrame" name="cardAvailableRooms">
+       <property name="card" stdset="0">
+        <string>kpi</string>
+       </property>
+       <layout class="QVBoxLayout" name="layoutAvailableRooms">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblTitleAvailableRooms">
+          <property name="text">
+           <string>Available Rooms</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiTitle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblAvailableRooms">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiValueSuccess</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblHintAvailableRooms">
+          <property name="text">
+           <string>Ready for new guests</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>muted</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QFrame" name="cardOccupiedRooms">
+       <property name="card" stdset="0">
+        <string>kpi</string>
+       </property>
+       <layout class="QVBoxLayout" name="layoutOccupiedRooms">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblTitleOccupiedRooms">
+          <property name="text">
+           <string>Occupied Rooms</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiTitle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblOccupiedRooms">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiValueAccent</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblHintOccupiedRooms">
+          <property name="text">
+           <string>Currently checked in</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>muted</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QFrame" name="cardTotalReservations">
+       <property name="card" stdset="0">
+        <string>kpi</string>
+       </property>
+       <layout class="QVBoxLayout" name="layoutTotalReservations">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblTitleTotalReservations">
+          <property name="text">
+           <string>Total Reservations</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiTitle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblTotalReservations">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiValue</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblHintTotalReservations">
+          <property name="text">
+           <string>All recorded bookings</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>muted</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QFrame" name="cardTodayCheckIns">
+       <property name="card" stdset="0">
+        <string>kpi</string>
+       </property>
+       <layout class="QVBoxLayout" name="layoutTodayCheckIns">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblTitleTodayCheckIns">
+          <property name="text">
+           <string>Today's Check-Ins</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiTitle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblTodayCheckIns">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiValue</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblHintTodayCheckIns">
+          <property name="text">
+           <string>Arrivals scheduled today</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>muted</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QFrame" name="cardTodayCheckOuts">
+       <property name="card" stdset="0">
+        <string>kpi</string>
+       </property>
+       <layout class="QVBoxLayout" name="layoutTodayCheckOuts">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblTitleTodayCheckOuts">
+          <property name="text">
+           <string>Today's Check-Outs</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiTitle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblTodayCheckOuts">
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>kpiValue</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblHintTodayCheckOuts">
+          <property name="text">
+           <string>Departures scheduled today</string>
+          </property>
+          <property name="role" stdset="0">
+           <string>muted</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QFrame" name="todayActivityPanel">
+     <property name="card" stdset="0">
+      <string>panel</string>
+     </property>
+     <layout class="QVBoxLayout" name="todayActivityLayout">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lblTodayActivityTitle">
+        <property name="text">
+         <string>Today's Front-Desk Schedule (Check-Ins &amp; Check-Outs)</string>
+        </property>
+        <property name="role" stdset="0">
+         <string>sectionTitle</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="tblTodayActivity">
+        <property name="editTriggers">
+         <set>QAbstractItemView::NoEditTriggers</set>
+        </property>
+        <property name="alternatingRowColors">
+         <bool>true</bool>
+        </property>
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SingleSelection</enum>
+        </property>
+        <property name="selectionBehavior">
+         <enum>QAbstractItemView::SelectRows</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblEmptyToday">
+        <property name="text">
+         <string>No check-ins or check-outs scheduled for today.</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="role" stdset="0">
+         <string>emptyState</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

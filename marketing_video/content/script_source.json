@@ -1,0 +1,107 @@
+{
+  "topic": "HotelFlow — Odoo 19 Community Live Pilotage Reel (Conglmen Hotel)",
+  "slug": "hotelflow_promo",
+  "title": "HotelFlow — كيفاش يخدم سيستام الأوتيل متاعك في Odoo 19",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s1_hook",
+      "stepLabel": "01 · المشكلة والحلّ",
+      "template": "S1HookLiveScene",
+      "sfxCues": [
+        { "offsetSec": 0.15, "sound": "slash.wav", "vol": 0.42 },
+        { "offsetSec": 1.65, "sound": "sub_impact.wav", "vol": 0.46 }
+      ],
+      "voiceover": "مازلت تخدم بالأوراق والـExcel في الأوتيل متاعك؟ شوف معايا HotelFlow على Odoo 19 كيفاش يمشّي كلّ شيء لايف!",
+      "tts_text": "مَا زِلْتْ تِخْدِمْ بِالأَوْرَاقْ وْبِلِيكْسَالْ فِي الأُوتِيلْ مْتَاعِكْ؟ شُوفْ مْعَايَا هُوتَالْ فْلُو عَلَى أُودُو دِيزْنُوفْ كِيفَاشْ يْمَشِّي كُلّْ شَيْ لَايْفْ!"
+    },
+    {
+      "id": "s2_dashboard",
+      "stepLabel": "02 · Dashboard Live",
+      "template": "S2DashLiveScene",
+      "sfxCues": [
+        { "offsetSec": 0.0, "sound": "whoosh.wav", "vol": 0.34 },
+        { "offsetSec": 1.4, "sound": "tick.wav", "vol": 0.30 },
+        { "offsetSec": 2.9, "sound": "pop.wav", "vol": 0.32 }
+      ],
+      "voiceover": "أول ما تحلّ السيستام، الـDashboard يورّيك الأوتيل الكلّ قدّام عينيك: البيوت الفارغة، اللي فيهم كليونات، ووصول اليوم.",
+      "tts_text": "أَوِّلْ مَا تْحِلّْ السِّيسْتَامْ، الدَّاشْبُورْدْ يْوَرِّيكْ الأُوتِيلْ الكُلّْ قِدَّامْ عِينِيكْ: البِيُوتْ الفَارْغِينْ، اللِّي فِيهُمْ كَلْيُونَاتْ، وْوُصُولْ اليُومْ."
+    },
+    {
+      "id": "s3_booking",
+      "stepLabel": "03 · Réservation Live",
+      "template": "S3BookingFlowScene",
+      "sfxCues": [
+        { "offsetSec": 0.0, "sound": "whoosh.wav", "vol": 0.34 },
+        { "offsetSec": 1.3, "sound": "tick.wav", "vol": 0.32 },
+        { "offsetSec": 2.7, "sound": "tick.wav", "vol": 0.32 },
+        { "offsetSec": 4.2, "sound": "pop.wav", "vol": 0.36 },
+        { "offsetSec": 6.1, "sound": "ding.wav", "vol": 0.42 }
+      ],
+      "voiceover": "شوف الفورمولار كيفاش يخدم: نختارو أميرة منصوري، البيت 102، والتواريخ... السوم يتحسب 320 دينار وحدو، نسجّلو ونكونفيرميو!",
+      "tts_text": "شُوفْ الفُورْمُولَارْ كِيفَاشْ يِخْدِمْ: نْخْتَارُو أَمِيرَا مَنْصُورِي، البَيْتْ مْيَا وِثْنِينْ، وِالتَّوَارِيخْ... السُّومْ يِتْحَسِّبْ ثْلَاثَمْيَا وْعِشْرِينْ دِينَارْ وَحْدُو، نْسَجّْلُو وْنْكُونْفِيرْمِيوْ!"
+    },
+    {
+      "id": "s4_lock",
+      "stepLabel": "04 · حماية 100%",
+      "template": "S4LockAndStayScene",
+      "sfxCues": [
+        { "offsetSec": 0.0, "sound": "slash.wav", "vol": 0.36 },
+        { "offsetSec": 1.8, "sound": "sub_impact.wav", "vol": 0.48 },
+        { "offsetSec": 3.6, "sound": "tick.wav", "vol": 0.34 },
+        { "offsetSec": 5.0, "sound": "ding.wav", "vol": 0.38 }
+      ],
+      "voiceover": "جرّب حدّ يريزيرفي نفس البيت في نفس النهارات؟ يتبلوكا طول، زيرو Double Booking! ومن بعد Check-In و Check-Out بكليكة.",
+      "tts_text": "جَرَّبْ حَدّْ يْرِيزِيرْفِي نَفْسْ البَيْتْ فِي نَفْسْ النَّهَارَاتْ؟ يِتْبْلُوكَا طُولْ، زِيرُو دُوبْلْ بُوكِينْجْ! وْمِنْ بَعْدْ الشِّيكْ إِنْ وِالشِّيكْ أَوْتْ بْكْلِيكَا بَرْكْ."
+    },
+    {
+      "id": "s5_tapechart",
+      "stepLabel": "05 · Tape Chart Live",
+      "template": "S5TapeLiveScene",
+      "sfxCues": [
+        { "offsetSec": 0.0, "sound": "whoosh.wav", "vol": 0.36 },
+        { "offsetSec": 1.9, "sound": "pop.wav", "vol": 0.36 },
+        { "offsetSec": 4.2, "sound": "tick.wav", "vol": 0.34 },
+        { "offsetSec": 6.1, "sound": "whoosh.wav", "vol": 0.32 }
+      ],
+      "voiceover": "وفي الـTape Chart، تنقر على أي نهار فارغ تحل ريزيرفاسيون في البلاصة، ولا تكليكي عالحجز يخرجلك الدوسي متاعو كامل!",
+      "tts_text": "وْفِي التَّابْ تْشَارْتْ، تِنْقِرْ عَلَى أَيّْ نْهَارْ فَارِغْ تْحِلّْ رِيزِيرْفَاسْيُونْ فِي البْلَاصَا، وِلَّا تْكْلِيكِي عَالحَجْزْ يِخْرِجْلِكْ الدُّوسِي مْتَاعُو كَامِلْ!"
+    },
+    {
+      "id": "s6_housekeeping",
+      "stepLabel": "06 · Housekeeping",
+      "template": "S6HousekeepingLiveScene",
+      "sfxCues": [
+        { "offsetSec": 0.0, "sound": "whoosh.wav", "vol": 0.34 },
+        { "offsetSec": 2.2, "sound": "tick.wav", "vol": 0.34 },
+        { "offsetSec": 4.3, "sound": "ding.wav", "vol": 0.40 }
+      ],
+      "voiceover": "وكي يخرج الكليون، البيت تتقلب Dirty ويتحلّ طلب Housekeeping وحدو: يخدمو عليها لين ترجع Clean & Ready!",
+      "tts_text": "وْكِي يِخْرِجْ الكَلْيُونْ، البَيْتْ تِتْقَلِّبْ دِيرْتِي وِيِتْحَلّْ طَلَبْ مِينَاجْ وَحْدُو: يِخْدْمُو عْلِيهَا لِينْ تَرْجَعْ كْلِينْ، رِيدِي!"
+    },
+    {
+      "id": "s7_maintenance",
+      "stepLabel": "07 · Maintenance",
+      "template": "S7MaintenanceLiveScene",
+      "sfxCues": [
+        { "offsetSec": 0.0, "sound": "whoosh.wav", "vol": 0.34 },
+        { "offsetSec": 1.6, "sound": "stamp.wav", "vol": 0.42 },
+        { "offsetSec": 4.2, "sound": "ding.wav", "vol": 0.42 }
+      ],
+      "voiceover": "وفما بيت فيها بان؟ تحل تيكي Maintenance وتكوشي Block Room باش ما تتكراش، وكي تتصلّح ترجع ديسبونيبل طول.",
+      "tts_text": "وْفَمَّا بَيْتْ فِيهَا بَانْ؟ تْحِلّْ تِيكِي مَانْتِينُونْسْ وْتْكُوشِي بْلُوكْ، رُومْ بَاشْ مَا تِتِكْرَاشْ، وْكِي تِتْصَلِّحْ تَرْجَعْ دِيسْبُونِيبْلْ طُولْ."
+    },
+    {
+      "id": "s8_result",
+      "stepLabel": "08 · النتيجة والربح",
+      "template": "S8ResultViralScene",
+      "sfxCues": [
+        { "offsetSec": 0.0, "sound": "boom.wav", "vol": 0.42 },
+        { "offsetSec": 1.6, "sound": "pop.wav", "vol": 0.34 },
+        { "offsetSec": 3.4, "sound": "ding.wav", "vol": 0.45 }
+      ],
+      "voiceover": "النتيجة؟ الأوتيل متاعك الكلّ مكونترولي في بلاصة وحدة: زيرو دوبل بوكينج، حسابات بالـTND مضبوطة، وخدمة منظمة. ابدا بـHotelFlow توا!",
+      "tts_text": "النَّتِيجَا؟ الأُوتِيلْ مْتَاعِكْ الكُلّْ مْكُونْتْرُولِي فِي بْلَاصَا وَحْدَا: زِيرُو دُوبْلْ بُوكِينْجْ، حْسَابَاتْ مَضْبُوطَا بِالدِّينَارْ التُّونْسِي، وْخِدْمَا مْنَظّْمَا. جَرِّبْ هُوتَالْ فْلُو تَوَّا!"
+    }
+  ]
+}

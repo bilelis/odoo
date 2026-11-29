@@ -1,0 +1,89 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+autonumber
+actor "Agent Housekeeping" as HK
+participant "Vue Kanban/Form HK" as UI
+participant "Contrôleur RPC" as Ctrl
+participant "hotel.housekeeping" as Svc
+database "PostgreSQL 17" as DB
+
+HK -> UI : Cliquer "Start Cleaning"
+UI -> Ctrl : action_start()
+Ctrl -> Svc : status = 'in_progress'
+Svc -> DB : UPDATE hotel_housekeeping & hotel_room (cleaning)
+
+HK -> UI : Cliquer "Mark Clean & Ready"
+UI -> Ctrl : action_mark_clean()
+Ctrl -> Svc : status = 'done'
+Svc -> DB : Vérifier autres tâches ouvertes (other_open)
+opt other_open == 0
+  Svc -> DB : UPDATE hotel_room SET housekeeping_state='clean'
+end
+opt Contrôle qualité
+  HK -> UI : action_inspect()
+  Svc -> DB : status='inspected' & room.housekeeping_state='inspected'
+end
+@enduml

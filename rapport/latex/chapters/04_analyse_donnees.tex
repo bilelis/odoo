@@ -1,0 +1,34 @@
+% ============================================================================
+% Chapitre 4 : Analyse et modélisation des données
+% ============================================================================
+
+\chapter{Analyse et modélisation des données}
+
+\section{Introduction et règles de gestion}
+
+Le module \texttt{hotel\_flow} introduisant un schéma dédié pour \textbf{Conglmen Hotel}, ce chapitre formalise les règles de gestion métier, le Modèle Conceptuel de Données (MCD) et les mécanismes de fonctionnement d'\textbf{Odoo 19} mobilisés dans ce projet. Les principales règles de gestion (\texttt{RG01} à \texttt{RG12}) s'organisent par domaine :
+\begin{itemize}
+  \item \textbf{Chambres \& Clients (\texttt{RG01}–\texttt{RG03})} : numéro de chambre unique, capacité $>0$, tarif $\ge 0$ TND ; blocage de suppression si des réservations existent ; validation regex du courriel client et calcul de \texttt{total\_spent} hors annulations.
+  \item \textbf{Réservations \& Tarifs (\texttt{RG04}–\texttt{RG09})} : séquence \texttt{HF/YYYY/XXXX} ; dates \texttt{check\_out\_date > check\_in\_date} et capacité respectée ; non-chevauchement sur intervalle semi-ouvert sérialisé par verrou PostgreSQL \texttt{FOR UPDATE} ; exclusion des chambres en maintenance ; gel du tarif nuitée à la création ; \textit{Check-In} interdit si la chambre est sale ou en maintenance.
+  \item \textbf{Housekeeping \& Maintenance (\texttt{RG10}–\texttt{RG12})} : au \textit{Check-Out}, passage automatique de la chambre à \textit{Available/Dirty} avec création d'un ordre \texttt{HK/YYYY/XXXX} ; synchronisation propreté ; blocage automatique de la chambre en statut \textit{Maintenance} tant qu'un ticket \texttt{MT/YYYY/XXXX} (\texttt{block\_room=True}) reste ouvert (interdit si chambre occupée), avec coût $\ge 0$.
+\end{itemize}
+
+\section{Modèle Conceptuel de Données (MCD)}
+
+La \textbf{Figure~\ref{fig:mcd}} schématise les cinq entités métier persistantes et leurs cardinalités, ainsi que le lien vers l'utilisateur Odoo (\texttt{res.users}). Le tableau de bord \texttt{hotel.dashboard} (\texttt{TransientModel}) ne constitue pas une entité permanente du MCD car ses métriques sont recalculées dynamiquement.
+
+\pumlfigure{diagrams/fig_06_mcd}{Modèle Conceptuel de Données (MCD) du système HotelFlow}{fig:mcd}
+
+Ce MCD met en évidence la chambre comme pivot du système : chaque séjour appartient à un client et une chambre $(1,1)$, tandis qu'une chambre peut cumulativement héberger des séjours $(0,n)$, déclencher des ordres de nettoyage $(0,n)$ — reliés facultativement $(0,1)$ à la réservation source — et faire l'objet de tickets techniques $(0,n)$.
+
+\section{Fonctionnement d'Odoo 19 appliqué au projet}
+
+Conçu dans le cadre de la matière Odoo comme un projet de mise en situation préparatoire au PFE, \texttt{hotel\_flow} illustre quatre mécanismes fondamentaux du framework \textbf{Odoo 19} étudiés en cours :
+\begin{itemize}
+  \item \textbf{Structure et chargement d'un module (\texttt{\_\_manifest\_\_.py})} : le manifeste déclare l'application (\texttt{'application': True}), ses dépendances (\texttt{base}, \texttt{mail}) et l'ordre de chargement des fichiers de sécurité (\texttt{hotel\_security.xml}, \texttt{ir.model.access.csv}), des séquences XML, des vues et du bundle client (\texttt{web.assets\_backend}).
+  \item \textbf{ORM Odoo et persistance PostgreSQL} : l'ORM traduit les classes Python héritant de \texttt{models.Model} en tables relationnelles (\texttt{hotel\_room}, \texttt{hotel\_guest}, \texttt{hotel\_reservation}, etc.), gère le modèle éphémère \texttt{models.TransientModel} pour le tableau de bord (\texttt{hotel.dashboard}) et apporte la journalisation \textit{Chatter} par héritage de \texttt{mail.thread} et \texttt{mail.activity.mixin}.
+  \item \textbf{Réactivité serveur et intégrité} : les décorateurs orchestrent la logique métier via des champs calculés (\texttt{@api.depends}, agrégations \texttt{\_read\_group}), des initialisations à la saisie (\texttt{@api.onchange}), des séquences automatiques (\texttt{ir.sequence}), le blocage de suppression (\texttt{@api.ondelete}) et une double barrière \texttt{@api.constrains} + \texttt{models.Constraint} SQL.
+  \item \textbf{Menus, vues XML et client OWL 2} : l'arborescence \texttt{hotel\_menus.xml} appelle des actions fenêtres (\texttt{ir.actions.act\_window}) qui pilotent les vues déclaratives (\textit{Kanban}, \textit{List}, \textit{Form}, \textit{SearchPanel}, \textit{Pivot}, \textit{Graph}), complétées par des méthodes boutons et le service \texttt{useService("orm")} du composant réactif \textbf{OWL 2}.
+\end{itemize}
+
+Cette synthèse entre analyse conceptuelle et fonctionnement interne d'Odoo pose les bases techniques des chapitres 5 à 7 consacrés aux trois pôles fonctionnels de la solution.

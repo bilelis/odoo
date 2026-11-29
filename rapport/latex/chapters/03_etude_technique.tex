@@ -1,0 +1,31 @@
+% ============================================================================
+% Chapitre 3 : Étude technique
+% ============================================================================
+
+\chapter{Étude technique}
+
+\section{Introduction et environnement matériel}
+
+Ce chapitre expose l'infrastructure matérielle, l'architecture logicielle et de déploiement ainsi que les choix technologiques adoptés pour \textbf{HotelFlow}. Le développement et les tests ont été menés sur un poste équipé d'un processeur \textbf{Intel Core i5-12450HX} (8 cœurs / 12 threads), \textbf{15,7 Go de RAM} sous \textbf{Windows 11 Professionnel 64 bits} (\texttt{10.0.26300}), hébergeant les services Windows \texttt{odoo-server-19.0} (HTTP \texttt{localhost:8069}) et \texttt{PostgreSQL\_For\_Odoo} (\textbf{PostgreSQL 17}, port \texttt{5433}, base \texttt{hotel}).
+
+\section{Architecture logicielle et topologie de déploiement}
+
+L'architecture de \texttt{hotel\_flow}, modélisée à la \textbf{Figure~\ref{fig:arch_logique}}, suit un découpage en quatre couches : Présentation (vues XML/QWeb et composant \textbf{OWL 2} \texttt{HotelTapeChart} compilé dans \texttt{web.assets\_backend}), Contrôleur JSON-RPC sécurisé par RBAC, Logique métier ORM (\textbf{Python 3.12.3}) exploitant \texttt{base} et \texttt{mail}, et Persistance \textbf{PostgreSQL 17}.
+
+\pumlfigure{diagrams/fig_04_architecture}{Architecture logique multi-couches du module HotelFlow}{fig:arch_logique}
+
+Sur le plan du déploiement physique (\textbf{Figure~\ref{fig:deploiement}}), l'accès client s'effectue sans installation lourde via navigateur web sur le port \texttt{8069}, tandis que le serveur Odoo 19 dialogue en SQL transactionnel avec PostgreSQL 17 sur le port \texttt{5433}.
+
+\pumlfigure{diagrams/fig_05_deployment}{Diagramme de déploiement Odoo 19 Community et PostgreSQL 17}{fig:deploiement}
+
+\section{Environnement logiciel retenu et conclusion}
+
+L'écosystème applicatif de \textbf{HotelFlow} repose sur quatre composants nativement intégrés afin d'éviter la réécriture des briques ERP transverses :
+\begin{itemize}
+  \item \textbf{Odoo 19 Community (LGPL-3)} : socle modulaire fournissant l'ORM, le contrôle d'accès RBAC, le suivi \textit{Chatter} (\texttt{mail.thread}) et le support multi-devises en dinars tunisiens (\texttt{TND}) face aux PMS SaaS fermés.
+  \item \textbf{Python 3.12.3} : langage serveur implémentant la logique métier, les calculs d'agrégation (\texttt{api.\_read\_group}) et les tests d'intégration \texttt{TransactionCase}.
+  \item \textbf{PostgreSQL 17} : moteur relationnel garantissant les contraintes SQL d'intégrité et l'exclusion concurrente via verrouillage explicite \texttt{SELECT ... FOR UPDATE}.
+  \item \textbf{OWL 2 \& XML/SCSS} : framework réactif natif d'Odoo pour le \textit{Tape Chart} interactif (\texttt{@odoo/owl}, \texttt{useService("orm"/"action")}) compilé dans \texttt{web.assets\_backend}.
+\end{itemize}
+
+L'architecture matérielle et logicielle étant arrêtée, le \textbf{Chapitre 4} présente les règles de gestion, le modèle conceptuel des données et les mécanismes de fonctionnement d'Odoo 19 mis en œuvre.

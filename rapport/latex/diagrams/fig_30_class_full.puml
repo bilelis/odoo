@@ -1,0 +1,102 @@
+@startuml
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam RoundCorner 8
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 11
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #334155
+  AttributeFontColor #1E293B
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A5F
+  LifeLineBorderColor #64748B
+  BoxBackgroundColor #F8FAFC
+  GroupBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  NoteBackgroundColor #FEF9C3
+  NoteBorderColor #CA8A04
+}
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+  DiamondBackgroundColor #F1F5F9
+  DiamondBorderColor #334155
+}
+skinparam state {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A5F
+}
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #1E3A5F
+}
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+skinparam classAttributeIconSize 0
+class HotelRoom <<hotel.room>> {
+  + room_number, room_type, capacity
+  + price_per_night (TND), status, housekeeping_state
+}
+class HotelGuest <<hotel.guest>> {
+  + name, email, phone, identity_number
+  + reservation_count, total_spent (TND)
+}
+class HotelReservation <<hotel.reservation>> {
+  + name [HF], check_in_date, check_out_date
+  + price_per_night [Figé], total_nights, total_price, status
+  + get_tape_chart_data() / move_or_resize_reservation()
+}
+class HotelHousekeeping <<hotel.housekeeping>> {
+  + name [HK], task_type, scheduled_date, priority, status
+  + action_start() / mark_clean() / inspect()
+}
+class HotelMaintenance <<hotel.maintenance>> {
+  + name [MT], title, category, block_room
+  + estimated_cost (TND), status
+  + action_start_repair() / resolve()
+}
+class HotelDashboard <<TransientModel>> {
+  + 8 KPI temps réel & listes filtrées
+}
+
+HotelGuest "1" <-- "*" HotelReservation
+HotelRoom "1" <-- "*" HotelReservation
+HotelRoom "1" <-- "*" HotelHousekeeping
+HotelReservation "0..1" <-- "*" HotelHousekeeping
+HotelRoom "1" <-- "*" HotelMaintenance
+HotelDashboard ..> HotelRoom
+HotelDashboard ..> HotelReservation
+HotelDashboard ..> HotelHousekeeping
+HotelDashboard ..> HotelMaintenance
+@enduml

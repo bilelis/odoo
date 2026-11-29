@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_hotel_flow_root"
+              name="Conglmen Hotel"
+              sequence="45"
+              groups="group_hotel_user"
+              web_icon="hotel_flow,static/description/icon.png">
+        <menuitem id="menu_hotel_dashboard"
+                  name="Dashboard"
+                  action="action_hotel_dashboard"
+                  sequence="10"/>
+        <menuitem id="menu_hotel_tape_chart"
+                  name="Tape Chart"
+                  action="action_hotel_tape_chart"
+                  sequence="15"/>
+        <menuitem id="menu_hotel_reservations"
+                  name="Reservations"
+                  action="action_hotel_reservation"
+                  sequence="20"/>
+        <menuitem id="menu_hotel_rooms"
+                  name="Rooms"
+                  action="action_hotel_room"
+                  sequence="30"/>
+        <menuitem id="menu_hotel_guests"
+                  name="Guests"
+                  action="action_hotel_guest"
+                  sequence="40"/>
+        <menuitem id="menu_hotel_housekeeping"
+                  name="Housekeeping"
+                  action="action_hotel_housekeeping"
+                  sequence="50"/>
+        <menuitem id="menu_hotel_maintenance"
+                  name="Maintenance"
+                  action="action_hotel_maintenance"
+                  sequence="60"/>
+    </menuitem>
+</odoo>

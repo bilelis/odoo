@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="hotel_flow.HotelTapeChart">
+        <div class="o_conglmen_tape_shell">
+            <!-- Top Executive Toolbar & Live Metrics -->
+            <div class="o_conglmen_tape_topbar">
+                <div class="o_conglmen_tape_brand">
+                    <div>
+                        <h2 class="o_conglmen_tape_title">
+                            <t t-out="state.data.hotel_name"/> — Room Tape Chart
+                        </h2>
+                        <div class="o_conglmen_tape_sub">
+                            Interactive front-desk timeline • Click an empty day to book, drag Pending/Confirmed stays to move
+                        </div>
+                    </div>
+                    <div class="o_conglmen_tape_kpis">
+                        <div class="o_tape_kpi">
+                            <span class="o_tape_kpi_val"><t t-out="state.data.metrics.occupancy_pct"/>%</span>
+                            <span class="o_tape_kpi_lbl">Occupancy</span>
+                        </div>
+                        <div class="o_tape_kpi">
+                            <span class="o_tape_kpi_val text-success"><t t-out="state.data.metrics.available_rooms"/></span>
+                            <span class="o_tape_kpi_lbl">Available</span>
+                        </div>
+                        <div class="o_tape_kpi">
+                            <span class="o_tape_kpi_val text-primary"><t t-out="state.data.metrics.occupied_rooms"/></span>
+                            <span class="o_tape_kpi_lbl">Occupied</span>
+                        </div>
+                        <div class="o_tape_kpi">
+                            <span class="o_tape_kpi_val"><t t-out="state.data.metrics.arrivals_today"/></span>
+                            <span class="o_tape_kpi_lbl">Arrivals Today</span>
+                        </div>
+                        <div class="o_tape_kpi">
+                            <span class="o_tape_kpi_val"><t t-out="state.data.metrics.departures_today"/></span>
+                            <span class="o_tape_kpi_lbl">Departures</span>
+                        </div>
+                        <div class="o_tape_kpi">
+                            <span class="o_tape_kpi_val text-warning"><t t-out="state.data.metrics.dirty_rooms"/></span>
+                            <span class="o_tape_kpi_lbl">To Clean</span>
+                        </div>
+                        <div class="o_tape_kpi">
+                            <span class="o_tape_kpi_val text-danger"><t t-out="state.data.metrics.open_maintenance"/></span>
+                            <span class="o_tape_kpi_lbl">Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_conglmen_tape_controls">
+                    <div class="o_tape_nav_group">
+                        <button class="btn btn-secondary btn-sm" t-on-click="() => this.shiftDays(-7)">
+                            <i class="fa fa-chevron-left" title="Previous Week"/> Prev
+                        </button>
+                        <button class="btn btn-light btn-sm fw-semibold" t-on-click="() => this.goToToday()">
+                            Today
+                        </button>
+                        <button class="btn btn-secondary btn-sm" t-on-click="() => this.shiftDays(7)">
+                            Next <i class="fa fa-chevron-right" title="Next Week"/>
+                        </button>
+                        <span class="o_tape_range_label"><t t-out="windowRangeLabel"/></span>
+                    </div>
+
+                    <div class="o_tape_filter_group">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button"
+                                    t-attf-class="btn #{state.days === 7 ? 'btn-primary' : 'btn-outline-secondary'}"
+                                    t-on-click="() => this.setWindowDays(7)">7D</button>
+                            <button type="button"
+                                    t-attf-class="btn #{state.days === 14 ? 'btn-primary' : 'btn-outline-secondary'}"
+                                    t-on-click="() => this.setWindowDays(14)">14D</button>
+                            <button type="button"
+                                    t-attf-class="btn #{state.days === 21 ? 'btn-primary' : 'btn-outline-secondary'}"
+                                    t-on-click="() => this.setWindowDays(21)">21D</button>
+                        </div>
+
+                        <select class="form-select form-select-sm o_tape_select"
+                                t-att-value="state.roomType"
+                                t-on-change="onRoomTypeChange">
+                            <option value="all">All Room Types</option>
+                            <option value="single">Single</option>
+                            <option value="double">Double</option>
+                            <option value="suite">Suite</option>
+                        </select>
+
+                        <input type="text"
+                               class="form-control form-control-sm o_tape_search"
+                               placeholder="Search room or guest..."
+                               t-att-value="state.search"
+                               t-on-input="onSearchInput"/>
+
+                        <button class="btn btn-primary btn-sm" t-on-click="() => this.openNewReservationModal()">
+                            + New Booking
+                        </button>
+                        <button class="btn btn-light btn-sm" t-on-click="() => this.loadData()" title="Refresh">
+                            <i class="fa fa-refresh" title="Refresh"/>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="o_tape_legend">
+                    <span class="o_legend_item"><span class="o_legend_dot dot_pending"/> Pending</span>
+                    <span class="o_legend_item"><span class="o_legend_dot dot_confirmed"/> Confirmed</span>
+                    <span class="o_legend_item"><span class="o_legend_dot dot_checked_in"/> Checked In</span>
+                    <span class="o_legend_item"><span class="o_legend_dot dot_completed"/> Completed</span>
+                </div>
+            </div>
+
+            <!-- Main Timeline Workspace + Slide-Over Drawer -->
+            <div class="o_conglmen_tape_workspace">
+                <div class="o_conglmen_tape_board">
+                    <!-- Sticky Header Row -->
+                    <div class="o_tape_header_row">
+                        <div class="o_tape_room_corner">
+                            Rooms (<t t-out="state.data.rooms.length"/>)
+                        </div>
+                        <div class="o_tape_days_grid" t-att-style="gridColumnsStyle">
+                            <t t-foreach="state.data.day_columns" t-as="day" t-key="day.date">
+                                <div t-attf-class="o_tape_day_cell #{day.is_today ? 'is_today' : ''} #{day.is_weekend ? 'is_weekend' : ''}">
+                                    <span class="o_day_weekday"><t t-out="day.weekday"/></span>
+                                    <span class="o_day_num"><t t-out="day.day_num"/></span>
+                                    <span class="o_day_month"><t t-out="day.month"/></span>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Room Rows -->
+                    <div t-if="!state.data.rooms.length" class="o_tape_empty">
+                        No rooms match the current filter.
+                    </div>
+
+                    <t t-foreach="state.data.rooms" t-as="room" t-key="room.id">
+                        <div class="o_tape_room_row">
+                            <div class="o_tape_room_label">
+                                <div class="o_room_top">
+                                    <span class="o_room_num">Room <t t-out="room.room_number"/></span>
+                                    <div class="o_room_badges">
+                                        <span t-if="room.maintenance_count"
+                                              class="o_mt_badge"
+                                              t-att-title="room.maintenance_count + ' open maintenance ticket(s)'">
+                                            <i class="fa fa-wrench" title="Maintenance"/>
+                                        </span>
+                                        <span t-attf-class="o_hk_pill hk_#{room.housekeeping_state}"
+                                              t-att-title="room.housekeeping_label + ' (click to toggle)'"
+                                              t-on-click.stop="() => this.toggleRoomHousekeeping(room)">
+                                            <t t-out="room.housekeeping_state === 'dirty' ? 'Dirty' : (room.housekeeping_state === 'cleaning' ? 'Cleaning' : 'Clean')"/>
+                                        </span>
+                                        <span t-attf-class="o_room_status_dot dot_#{room.status}"
+                                              t-att-title="room.status_label"/>
+                                    </div>
+                                </div>
+                                <div class="o_room_meta">
+                                    <span><t t-out="room.room_type_label"/> • <t t-out="room.capacity"/>p</span>
+                                    <span class="o_room_rate"><t t-out="formatMoney(room.price_per_night)"/></span>
+                                </div>
+                            </div>
+
+                            <div class="o_tape_track">
+                                <div class="o_tape_cells_grid" t-att-style="gridColumnsStyle">
+                                    <t t-foreach="state.data.day_columns" t-as="day" t-key="day.date">
+                                        <div t-attf-class="o_tape_slot #{day.is_today ? 'is_today' : ''} #{day.is_weekend ? 'is_weekend' : ''} #{room.status === 'maintenance' ? 'is_maintenance' : ''} #{state.dropTargetKey === (room.id + ':' + day.date) ? 'is_drop_target' : ''}"
+                                             t-att-title="'Book Room ' + room.room_number + ' on ' + day.date"
+                                             t-on-click="() => this.onEmptyCellClick(room, day.date)"
+                                             t-on-dragover.prevent="(ev) => this.onCellDragOver(ev, room.id, day.date)"
+                                             t-on-drop.prevent="(ev) => this.onCellDrop(ev, room.id, day.date)">
+                                            <span t-if="room.status !== 'maintenance'" class="o_slot_plus">+</span>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <!-- Reservation Stay Bars -->
+                                <t t-foreach="state.barsByRoom[room.id] || []" t-as="bar" t-key="bar.id">
+                                    <div t-attf-class="o_tape_bar status_#{bar.status} #{bar.continuesLeft ? 'cont_left' : ''} #{bar.continuesRight ? 'cont_right' : ''} #{state.selectedReservation and state.selectedReservation.id === bar.id ? 'is_selected' : ''}"
+                                         t-att-style="bar.style"
+                                         t-att-draggable="bar.draggable ? 'true' : 'false'"
+                                         t-att-title="bar.guest_name + ' (' + bar.name + ') • ' + bar.check_in_date + ' → ' + bar.check_out_date"
+                                         t-on-click.stop="() => this.onBarClick(bar)"
+                                         t-on-dragstart="(ev) => this.onBarDragStart(ev, bar)"
+                                         t-on-dragend="() => this.onBarDragEnd()">
+                                        <span class="o_bar_guest"><t t-out="bar.guest_name"/></span>
+                                        <span class="o_bar_nights"><t t-out="bar.total_nights"/>n</span>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Contextual Slide-Over Reservation Drawer -->
+                <div t-if="state.selectedReservation" class="o_conglmen_tape_drawer">
+                    <div class="o_drawer_header">
+                        <div>
+                            <div class="o_drawer_ref"><t t-out="state.selectedReservation.name"/></div>
+                            <span t-attf-class="o_drawer_badge status_#{state.selectedReservation.status}">
+                                <t t-out="state.selectedReservation.status_label"/>
+                            </span>
+                        </div>
+                        <button class="btn-close" aria-label="Close" t-on-click="() => this.closeDrawer()"/>
+                    </div>
+
+                    <div class="o_drawer_section">
+                        <div class="o_drawer_section_title">Guest</div>
+                        <div class="o_drawer_main_name"><t t-out="state.selectedReservation.guest_name"/></div>
+                        <div class="o_drawer_line" t-if="state.selectedReservation.guest_phone">
+                            <i class="fa fa-phone me-2 text-muted" title="Phone"/>
+                            <t t-out="state.selectedReservation.guest_phone"/>
+                        </div>
+                        <div class="o_drawer_line" t-if="state.selectedReservation.guest_email">
+                            <i class="fa fa-envelope me-2 text-muted" title="Email"/>
+                            <t t-out="state.selectedReservation.guest_email"/>
+                        </div>
+                        <div class="o_drawer_line" t-if="state.selectedReservation.guest_identity">
+                            <i class="fa fa-id-card-o me-2 text-muted" title="Identity"/>
+                            <t t-out="state.selectedReservation.guest_identity"/>
+                        </div>
+                    </div>
+
+                    <div class="o_drawer_section">
+                        <div class="o_drawer_section_title">Stay Details</div>
+                        <div class="o_drawer_kv">
+                            <span>Room</span>
+                            <strong>Room <t t-out="state.selectedReservation.room_number"/> (<t t-out="state.selectedReservation.room_type_label"/>)</strong>
+                        </div>
+                        <div class="o_drawer_kv">
+                            <span>Check-In</span>
+                            <strong><t t-out="state.selectedReservation.check_in_date"/></strong>
+                        </div>
+                        <div class="o_drawer_kv">
+                            <span>Check-Out</span>
+                            <strong><t t-out="state.selectedReservation.check_out_date"/></strong>
+                        </div>
+                        <div class="o_drawer_kv">
+                            <span>Duration / Guests</span>
+                            <strong><t t-out="state.selectedReservation.total_nights"/> nights • <t t-out="state.selectedReservation.number_of_guests"/> guest(s)</strong>
+                        </div>
+                    </div>
+
+                    <div class="o_drawer_section o_drawer_folio_box">
+                        <div class="o_drawer_kv">
+                            <span>Booked Rate / Night</span>
+                            <span><t t-out="formatMoney(state.selectedReservation.price_per_night)"/></span>
+                        </div>
+                        <div class="o_drawer_kv o_drawer_total_row">
+                            <span>Total Folio</span>
+                            <strong><t t-out="formatMoney(state.selectedReservation.total_price)"/></strong>
+                        </div>
+                    </div>
+
+                    <div class="o_drawer_actions">
+                        <button t-if="state.selectedReservation.status === 'pending'"
+                                class="btn btn-primary w-100"
+                                t-att-disabled="state.busyAction"
+                                t-on-click="() => this.runLifecycleAction('action_confirm', 'Confirmed')">
+                            Confirm Booking
+                        </button>
+                        <button t-if="state.selectedReservation.status === 'confirmed'"
+                                class="btn btn-success w-100"
+                                t-att-disabled="state.busyAction"
+                                t-on-click="() => this.runLifecycleAction('action_check_in', 'Checked In')">
+                            Check In Guest
+                        </button>
+                        <button t-if="state.selectedReservation.status === 'checked_in'"
+                                class="btn btn-primary w-100"
+                                t-att-disabled="state.busyAction"
+                                t-on-click="() => this.runLifecycleAction('action_check_out', 'Checked Out')">
+                            Check Out Guest
+                        </button>
+                        <button t-if="state.selectedReservation.status === 'pending' or state.selectedReservation.status === 'confirmed'"
+                                class="btn btn-outline-danger w-100"
+                                t-att-disabled="state.busyAction"
+                                t-on-click="() => this.runLifecycleAction('action_cancel', 'Cancelled')">
+                            Cancel Booking
+                        </button>
+                        <button class="btn btn-outline-secondary w-100"
+                                t-on-click="() => this.openFullFolio(state.selectedReservation.id)">
+                            Open Full Folio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

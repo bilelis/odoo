@@ -1,0 +1,22 @@
+@startgantt
+language fr
+printscale weekly
+skinparam dpi 180
+skinparam backgroundColor #FFFFFF
+Project starts 2026-09-14
+saturday are closed
+sunday are closed
+
+[Étude préliminaire & Conception] lasts 10 days
+[Sprint 1 : Référentiel Chambres & Clients] lasts 15 days
+[Sprint 1 : Référentiel Chambres & Clients] starts at [Étude préliminaire & Conception]'s end
+
+[Sprint 2 : Réservations & Dashboard KPI] lasts 20 days
+[Sprint 2 : Réservations & Dashboard KPI] starts at [Sprint 1 : Référentiel Chambres & Clients]'s end
+
+[Sprint 3 : Tape Chart OWL, HK & Maint.] lasts 20 days
+[Sprint 3 : Tape Chart OWL, HK & Maint.] starts at [Sprint 2 : Réservations & Dashboard KPI]'s end
+
+[Tests globaux & Rapport final] lasts 10 days
+[Tests globaux & Rapport final] starts at [Sprint 3 : Tape Chart OWL, HK & Maint.]'s end
+@endgantt

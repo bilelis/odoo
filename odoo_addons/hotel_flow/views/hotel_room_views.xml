@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hotel_room_view_search" model="ir.ui.view">
+        <field name="name">hotel.room.search</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <search string="Search Rooms">
+                <field name="room_number"/>
+                <field name="room_type"/>
+                <field name="status"/>
+                <field name="housekeeping_state"/>
+                <separator/>
+                <filter name="filter_available" string="Available" domain="[('status', '=', 'available')]"/>
+                <filter name="filter_occupied" string="Occupied" domain="[('status', '=', 'occupied')]"/>
+                <filter name="filter_maintenance" string="Maintenance" domain="[('status', '=', 'maintenance')]"/>
+                <separator/>
+                <filter name="filter_dirty" string="Needs Cleaning" domain="[('housekeeping_state', 'in', ('dirty', 'cleaning'))]"/>
+                <filter name="filter_clean" string="Clean &amp; Ready" domain="[('housekeeping_state', 'in', ('clean', 'inspected'))]"/>
+                <group>
+                    <filter name="group_by_type" string="Room Type" context="{'group_by': 'room_type'}"/>
+                    <filter name="group_by_status" string="Occupancy Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_by_hk" string="Housekeeping" context="{'group_by': 'housekeeping_state'}"/>
+                </group>
+                <searchpanel>
+                    <field name="status" string="Occupancy" icon="fa-key" enable_counters="1"/>
+                    <field name="housekeeping_state" string="Housekeeping" icon="fa-broom" enable_counters="1"/>
+                    <field name="room_type" string="Room Type" icon="fa-bed" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="hotel_room_view_list" model="ir.ui.view">
+        <field name="name">hotel.room.list</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <list string="Rooms">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="room_number"/>
+                <field name="room_type"/>
+                <field name="capacity"/>
+                <field name="price_per_night" widget="monetary"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'available'"
+                       decoration-info="status == 'occupied'"
+                       decoration-warning="status == 'maintenance'"/>
+                <field name="housekeeping_state" widget="badge"
+                       decoration-success="housekeeping_state in ('clean', 'inspected')"
+                       decoration-warning="housekeeping_state == 'dirty'"
+                       decoration-info="housekeeping_state == 'cleaning'"/>
+                <field name="reservation_count" string="Reservations"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_room_view_kanban" model="ir.ui.view">
+        <field name="name">hotel.room.kanban</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" class="o_conglmen_kanban">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_conglmen_kanban_card">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="fs-5">Room <field name="room_number"/></strong>
+                                <field name="housekeeping_state" widget="badge"
+                                       decoration-success="housekeeping_state in ('clean', 'inspected')"
+                                       decoration-warning="housekeeping_state == 'dirty'"
+                                       decoration-info="housekeeping_state == 'cleaning'"/>
+                            </div>
+                            <div class="text-muted small">
+                                <field name="room_type"/> • Max <field name="capacity"/> guest(s)
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="o_conglmen_price">
+                                    <field name="price_per_night" widget="monetary"/> / night
+                                </span>
+                                <span class="text-muted small">
+                                    <field name="reservation_count"/> stays
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="hotel_room_view_form" model="ir.ui.view">
+        <field name="name">hotel.room.form</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <form string="Conglmen Hotel Room" class="o_conglmen_form">
+                <field name="currency_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <header>
+                    <button name="action_mark_clean" string="Mark Clean" type="object" class="btn-primary"
+                            invisible="housekeeping_state in ('clean', 'inspected')"/>
+                    <button name="action_mark_dirty" string="Flag For Cleaning" type="object" class="btn-secondary"
+                            invisible="housekeeping_state in ('dirty', 'cleaning')"/>
+                    <field name="status" widget="statusbar" statusbar_visible="available,occupied,maintenance" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_reservations" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="reservation_count" widget="statinfo" string="Reservations"/>
+                        </button>
+                        <button name="action_view_housekeeping" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                            <field name="housekeeping_count" widget="statinfo" string="To Clean"/>
+                        </button>
+                        <button name="action_view_maintenance" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="maintenance_count" widget="statinfo" string="Maintenance"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <span class="text-muted small text-uppercase">Conglmen Hotel • Room Profile</span>
+                        <h1>
+                            <field name="room_number" placeholder="e.g. 101"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Room Specification">
+                            <field name="room_type"/>
+                            <field name="capacity"/>
+                        </group>
+                        <group string="Rate &amp; Readiness">
+                            <field name="price_per_night" widget="monetary"/>
+                            <field name="status"/>
+                            <field name="housekeeping_state"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reservations">
+                            <field name="reservation_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="name"/>
+                                    <field name="guest_id"/>
+                                    <field name="check_in_date"/>
+                                    <field name="check_out_date"/>
+                                    <field name="total_nights"/>
+                                    <field name="total_price" widget="monetary"/>
+                                    <field name="status" widget="badge"
+                                           decoration-warning="status == 'pending'"
+                                           decoration-info="status == 'confirmed'"
+                                           decoration-success="status == 'checked_in'"
+                                           decoration-muted="status == 'completed'"
+                                           decoration-danger="status == 'cancelled'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Housekeeping">
+                            <field name="housekeeping_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="task_type"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="assigned_to_id"/>
+                                    <field name="status" widget="badge"
+                                           decoration-warning="status == 'pending'"
+                                           decoration-info="status == 'in_progress'"
+                                           decoration-success="status in ('done', 'inspected')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Maintenance">
+                            <field name="maintenance_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="name"/>
+                                    <field name="title"/>
+                                    <field name="category"/>
+                                    <field name="request_date"/>
+                                    <field name="estimated_cost" widget="monetary"/>
+                                    <field name="status" widget="badge"
+                                           decoration-warning="status == 'reported'"
+                                           decoration-info="status == 'in_progress'"
+                                           decoration-success="status == 'resolved'"
+                                           decoration-danger="status == 'cancelled'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_room" model="ir.actions.act_window">
+        <field name="name">Rooms</field>
+        <field name="res_model">hotel.room</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="hotel_room_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add rooms to Conglmen Hotel</p>
+            <p>Configure room numbers, types (Single, Double, Suite), capacities, housekeeping readiness, and nightly rates in TND.</p>
+        </field>
+    </record>
+</odoo>

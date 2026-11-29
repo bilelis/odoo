@@ -1,0 +1,11 @@
+🏨 مازلت تخدم بالأوراق والـ Excel في الأوتيل متاعك؟
+شوف معايا HotelFlow على Odoo 19 كيفاش يمشّي كلّ شيء أوتوماتيك ولايف من Conglmen Hotel! 👇
+
+✅ Dashboard Live: البيوت الفارغة، المعمرة، ووصول اليوم قدّام عينيك.
+✅ Réservation & Prix TND: تعمير فورمولار وحساب الليالي × السوم بالدينار التونسي وحدو.
+✅ زيرو Double Booking: قفل PostgreSQL يبلوكي أي حجز متداخل في نفس البلاصة.
+✅ Tape Chart تفاعلي (OWL 2): كليك تحل حجز جديد، Side Drawer للدوسي كامل، و Drag & Drop بنصف نهار (+0.35j).
+✅ Housekeeping Auto: كي يخرج الكليون، البيت تتقلب Dirty ويتحلّ أمر ميناج وحدو.
+✅ Maintenance Block: بيت فيها بان؟ تتسكّر باش ما تتكراش لين تتصلّح وترجع Disponible طول.
+
+#Odoo19 #HotelFlow #GestionHoteliere #Tunisie #ERP #SaaS #OdooCommunity #HospitalityTech

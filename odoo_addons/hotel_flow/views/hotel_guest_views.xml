@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hotel_guest_view_search" model="ir.ui.view">
+        <field name="name">hotel.guest.search</field>
+        <field name="model">hotel.guest</field>
+        <field name="arch" type="xml">
+            <search string="Search Guests">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="identity_number"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="hotel_guest_view_list" model="ir.ui.view">
+        <field name="name">hotel.guest.list</field>
+        <field name="model">hotel.guest</field>
+        <field name="arch" type="xml">
+            <list string="Guests">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="identity_number"/>
+                <field name="reservation_count" string="Stays"/>
+                <field name="total_spent" widget="monetary" sum="Total Revenue"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_guest_view_kanban" model="ir.ui.view">
+        <field name="name">hotel.guest.kanban</field>
+        <field name="model">hotel.guest</field>
+        <field name="arch" type="xml">
+            <kanban class="o_conglmen_kanban">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_conglmen_kanban_card">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="fs-6"><field name="name"/></strong>
+                                <span class="badge rounded-pill text-bg-light">
+                                    <field name="reservation_count"/> stays
+                                </span>
+                            </div>
+                            <div class="text-muted small" t-if="record.phone.raw_value">
+                                <i class="fa fa-phone me-1" title="Phone"/> <field name="phone"/>
+                            </div>
+                            <div class="text-muted small" t-if="record.email.raw_value">
+                                <i class="fa fa-envelope me-1" title="Email"/> <field name="email"/>
+                            </div>
+                            <div class="text-muted small" t-if="record.identity_number.raw_value">
+                                <i class="fa fa-id-card-o me-1" title="ID"/> <field name="identity_number"/>
+                            </div>
+                            <div class="mt-2 o_conglmen_price">
+                                <field name="total_spent" widget="monetary"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="hotel_guest_view_form" model="ir.ui.view">
+        <field name="name">hotel.guest.form</field>
+        <field name="model">hotel.guest</field>
+        <field name="arch" type="xml">
+            <form string="Guest Profile" class="o_conglmen_form">
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_reservations" type="object" class="oe_stat_button" icon="fa-book">
+                            <field name="reservation_count" widget="statinfo" string="Stays"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <span class="text-muted small text-uppercase">Conglmen Hotel • Guest Profile</span>
+                        <h1>
+                            <field name="name" placeholder="Guest full name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Contact Information">
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                        </group>
+                        <group string="Identification &amp; Value">
+                            <field name="identity_number" placeholder="Passport or CIN"/>
+                            <field name="total_spent" widget="monetary" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reservation History">
+                            <field name="reservation_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="name"/>
+                                    <field name="room_id"/>
+                                    <field name="check_in_date"/>
+                                    <field name="check_out_date"/>
+                                    <field name="total_nights"/>
+                                    <field name="price_per_night" widget="monetary"/>
+                                    <field name="total_price" widget="monetary"/>
+                                    <field name="status" widget="badge"
+                                           decoration-warning="status == 'pending'"
+                                           decoration-info="status == 'confirmed'"
+                                           decoration-success="status == 'checked_in'"
+                                           decoration-muted="status == 'completed'"
+                                           decoration-danger="status == 'cancelled'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_guest" model="ir.actions.act_window">
+        <field name="name">Guests</field>
+        <field name="res_model">hotel.guest</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="hotel_guest_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add guests to Conglmen Hotel</p>
+            <p>Maintain guest contact details, identity numbers, total stay revenue (TND), and full booking history.</p>
+        </field>
+    </record>
+</odoo>

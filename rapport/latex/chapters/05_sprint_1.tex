@@ -1,0 +1,46 @@
+% ============================================================================
+% Chapitre 5 : Pôle 1 — Référentiel hôtelier (Chambres & Clients)
+% ============================================================================
+
+\chapter[Pôle 1 : Référentiel Chambres \& Clients]{Pôle 1 : Référentiel hôtelier (Chambres \& Clients)}
+
+\section{Périmètre et grille tarifaire en TND}
+
+Ce chapitre présente le socle référentiel du module \texttt{hotel\_flow} dédié à la gestion des \textbf{chambres} (\texttt{hotel.room}) et des \textbf{clients} (\texttt{hotel.guest}) pour \textbf{Conglmen Hotel}, ainsi qu'au cloisonnement des droits (\texttt{group\_hotel\_user} / \texttt{group\_hotel\_manager}) et aux séquences (\texttt{HF/}, \texttt{HK/}, \texttt{MT/}).
+
+Afin d'illustrer la configuration économique concrète de l'établissement, la \textbf{Figure~\ref{fig:chart_rooms_tnd}} représente la grille tarifaire en dinars tunisiens (\texttt{DT}) et la capacité des six chambres du jeu d'essai initial (\texttt{hotel\_sample\_data.xml}), faisant ressortir une capacité maximale de 14 personnes pour un potentiel journalier à pleine occupation de \texttt{1\,640 DT}.
+
+\pumlfigure{diagrams/fig_chart_rooms_tnd}{Parc hôtelier Conglmen Hotel : grille tarifaire TND et capacité par gamme}{fig:chart_rooms_tnd}
+
+\section{Cas d'utilisation et interactions du référentiel}
+
+La \textbf{Figure~\ref{fig:uc_sprint1}} délimite les droits entre le \textit{Gérant d'hôtel} (administration et suppression protégée des chambres) et le \textit{Réceptionniste} (consultation multi-critères, gestion des fiches clients et bascule rapide \textit{Clean/Dirty}).
+
+\pumlfigure{diagrams/fig_07_uc_sprint1}{Diagramme de cas d'utilisation détaillé — Chambres \& Clients}{fig:uc_sprint1}
+
+Les interactions principales de ce pôle s'articulent autour de trois scénarios représentés visuellement ci-après :
+\begin{itemize}
+  \item \textbf{Création / modification d'une chambre (\textbf{Figure~\ref{fig:seq_room_crud}})} : le modèle nettoie le numéro, valide capacité ($>0$) et tarif ($\ge 0$) via \texttt{\_validate\_room\_vals()}, puis vérifie l'unicité \texttt{\_room\_number\_uniq} en base PostgreSQL.
+  \item \textbf{Suppression sécurisée (\textbf{Figure~\ref{fig:seq_room_delete}})} : le décorateur \texttt{@api.ondelete} bloque via \texttt{UserError} toute tentative de suppression d'une chambre liée à au moins une réservation.
+  \item \textbf{Dossier client et cumul TND (\textbf{Figure~\ref{fig:seq_guest}})} : contrôle du format courriel par \texttt{\_EMAIL\_PATTERN} et calcul de \texttt{total\_spent} en excluant les dossiers \texttt{cancelled}.
+\end{itemize}
+
+\pumlfigure{diagrams/fig_08_seq_room_crud}{Diagramme de séquence — Créer et modifier une chambre}{fig:seq_room_crud}
+\pumlfigure{diagrams/fig_09_seq_room_delete}{Diagramme de séquence — Suppression sécurisée d'une chambre}{fig:seq_room_delete}
+\pumlfigure{diagrams/fig_10_seq_guest}{Diagramme de séquence — Gestion d'un client et cumul du revenu TND}{fig:seq_guest}
+
+\section{Conception objet et modèle physique du Pôle 1}
+
+La \textbf{Figure~\ref{fig:class_sprint1}} présente les classes \texttt{HotelRoom} et \texttt{HotelGuest} ainsi que leurs attributs, méthodes de validation et lien de devise vers \texttt{ResCompany} (\textbf{TND}). Par passage relationnel (classe $\rightarrow$ table, association $1\text{–}N$ $\rightarrow$ clé étrangère \texttt{company\_id} et \texttt{currency\_id}), on obtient les tables PostgreSQL modélisées dans le MPD de la \textbf{Figure~\ref{fig:mpd_sprint1}}.
+
+\pumlfigure{diagrams/fig_11_class_sprint1}{Diagramme de classes — Référentiel Chambres \& Clients}{fig:class_sprint1}
+\pumlfigure{diagrams/fig_12_mpd_sprint1}{Modèle Physique de Données (MPD) — Chambres \& Clients sous PostgreSQL 17}{fig:mpd_sprint1}
+
+\section{Réalisation et captures du référentiel}
+
+La \textbf{Figure~\ref{fig:cap_rooms}} montre la vue Kanban des chambres regroupées par statut (\textit{Available}, \textit{Occupied}, \textit{Maintenance}), avec badges \textit{Clean \& Ready}, tarifs en dinars tunisiens (\texttt{DT}) et panneau latéral \textit{SearchPanel} à compteurs temps réel. La \textbf{Figure~\ref{fig:cap_guests}} présente le répertoire des clients incluant le compteur de séjours (\textit{Stays}) et le chiffre d'affaires agrégé en TND (\texttt{6,120.000 DT} sur le jeu d'essai).
+
+\screenfigure{../captures/04_rooms.png}{Réalisation — Vue Kanban et filtrage SearchPanel des chambres}{fig:cap_rooms}
+\screenfigure{../captures/05_guests.png}{Réalisation — Répertoire des clients et chiffre d'affaires cumulé en TND}{fig:cap_guests}
+
+Ce socle référentiel validé prépare directement la logique des séjours et des indicateurs front-desk présentée dans le \textbf{Chapitre 6}.
