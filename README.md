@@ -18,3 +18,39 @@ Projet réalisé par **Bilel Ayari** & **Maissa Askri** (ISAAS Sfax — encadrem
 - **`marketing_video/`** — Vidéo promotionnelle verticale **Remotion** (`1080×1920`, voix off & sous-titres en darja tunisienne) :
   - [`marketing_video/out/resultat_final/`](marketing_video/out/resultat_final/) (`hotelflow_promo.mp4`, `hotelflow_promo_nomusic.mp4`, `cover.jpg`, `post.txt`, `resultat_final.md`)
   - [`marketing_video/scripts/build_audio.py`](marketing_video/scripts/build_audio.py) (synthèse TTS `edge-tts` + mix audio `-14.1 LUFS`)
+
+---
+
+## Lancer sur un autre PC (1-Click Setup)
+
+### Option 1 — Docker (recommandé, fonctionne sur tout PC Windows / macOS / Linux)
+Prérequis : **Docker Desktop** installé et démarré.
+
+```bash
+git clone https://github.com/bilelis/odoo.git
+cd odoo
+docker compose up -d
+```
+Ou sous Windows : double-cliquez simplement sur **`start_docker.bat`**.
+- Odoo 19 + PostgreSQL 17 démarrent automatiquement, créent la base `hotel` avec le module `hotel_flow` et les données de démonstration, puis ouvrent **`http://localhost:8069`**.
+- Identifiants par défaut : Email `admin` / Mot de passe `admin`.
+
+### Option 2 — Windows natif avec Odoo 19 Community
+Prérequis : **Odoo 19 Community** et **PostgreSQL** installés sous Windows.
+
+1. Cloner le dépôt :
+   ```powershell
+   git clone https://github.com/bilelis/odoo.git
+   cd odoo
+   ```
+2. Double-cliquer sur **`setup_other_pc.bat`** (accepter l'élévation Administrateur). Le script :
+   - Détecte automatiquement votre dossier Odoo 19 et PostgreSQL (`pg_path`)
+   - Configure un cluster PostgreSQL dédié (`PostgreSQL_For_Odoo` sur le port `5433`, utilisateur `openpg` / `openpgpwd`) si votre PostgreSQL existant ne contient pas encore `openpg`
+   - Ajoute automatiquement `<repo>\odoo_addons` dans `addons_path` de `odoo.conf`
+   - Crée la base `hotel` et installe `hotel_flow` si elle n'existe pas encore
+   - Redémarre le service `odoo-server-19.0` et ouvre **`http://localhost:8069`**
+3. Pour les démarrages suivants, double-cliquez sur **`start_odoo.bat`**.
+
+### Option 3 — Application Desktop PySide6 (`HotelFlow/`)
+Prérequis : **Python 3.11+**.
+- Double-cliquez sur **`HotelFlow\start_desktop.bat`** : crée automatiquement `.venv`, installe `PySide6`, initialise `hotelflow.db` et lance l'application desktop.
